@@ -425,6 +425,10 @@
           </div>
         </div>
         <div>
+          <label for="newSessionFee" id="labelNewFee" class="block text-sm font-bold text-slate-700 mb-1">每人收費 (元) *</label>
+          <input type="number" id="newSessionFee" value="60" min="0" max="5000" required placeholder="例如：60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
           <label for="newSessionLocationSelect" class="block text-sm font-bold text-slate-700 mb-1">地點 *</label>
           <select id="newSessionLocationSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
             <option value="福氣教會 高鐵路1088號">福氣教會 高鐵路1088號</option>
@@ -686,6 +690,7 @@
               dayOfWeek: d.getDay(),
               time: s.time || '20:00 - 22:00',
               maxCapacity: Number(s.maxCapacity) || DEFAULT_MAX_CONFIRMED,
+              fee: s.fee !== undefined && s.fee !== '' ? Number(s.fee) : 60,
               note: s.note || '',
               hostName: s.hostName || '總召',
               isPast: s.status === 'closed',
@@ -942,7 +947,7 @@
             </span>
           </div>
           <div class="text-xs ${session.isPast ? 'text-slate-400' : 'text-slate-600'} font-medium mb-1">
-            🕒 ${escapeHtml(session.time)}${session.hostName ? ` ｜ 👤 ${escapeHtml(session.hostName)}` : ''}
+            🕒 ${escapeHtml(session.time)}${session.hostName ? ` ｜ 👤 ${escapeHtml(session.hostName)}` : ''} ｜ 💵 $${session.fee}/人
           </div>
           ${session.note ? `<div class="text-[11px] ${session.isPast ? 'text-slate-400' : 'text-teal-700'} mb-2 truncate">📍 ${escapeHtml(session.note)}</div>` : ''}
           <div class="flex items-center gap-3 text-xs font-bold pt-2 border-t ${session.isPast ? 'border-slate-200 text-slate-400' : 'border-slate-100 text-slate-700'}">
@@ -1315,6 +1320,8 @@
       const dateISO = document.getElementById('newSessionDate').value;
       const time = document.getElementById('newSessionTime').value.trim() || '20:00 - 22:00';
       const maxCapacity = Math.max(1, parseInt(document.getElementById('newSessionCap').value, 10) || DEFAULT_MAX_CONFIRMED);
+      const feeVal = document.getElementById('newSessionFee').value;
+      const fee = feeVal !== '' ? Math.max(0, parseInt(feeVal, 10) || 0) : 60;
       const locationSelectVal = document.getElementById('newSessionLocationSelect').value;
       const locationCustomVal = document.getElementById('newSessionLocationCustom').value.trim();
       const selectedLocation = locationSelectVal === 'custom' ? locationCustomVal : locationSelectVal;
@@ -1333,6 +1340,7 @@
           dateISO,
           time,
           maxCapacity,
+          fee,
           note,
           hostName: currentAdmin.name,
           status
