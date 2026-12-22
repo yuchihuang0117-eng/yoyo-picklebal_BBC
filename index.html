@@ -942,7 +942,7 @@
           if (!fixedId || !currentAdmin) return;
           btn.disabled = true;
           try {
-            const res = await apiPost({ action: 'deleteFixedMember', adminName: currentAdmin.name, password: currentAdmin.password, fixedId });
+            const res = await apiPost({ action: 'deleteFixedMember', account: currentAdmin.account, adminName: currentAdmin.name, password: currentAdmin.password, fixedId });
             if (!res || !res.ok) {
               showToast((res && res.error) ? res.error : '刪除失敗');
               return;
@@ -1307,6 +1307,7 @@
       try {
         const res = await apiPost({
           action: 'addFixedMember',
+          account: currentAdmin.account,
           adminName: currentAdmin.name,
           password: currentAdmin.password,
           groupName,
@@ -1466,6 +1467,7 @@
       try {
         const res = await apiPost({
           action: 'addSession',
+          account: currentAdmin.account,
           adminName: currentAdmin.name,
           password: currentAdmin.password,
           dateISO,
@@ -1510,6 +1512,7 @@
       try {
         const res = await apiPost({
           action: 'deleteSession',
+          account: currentAdmin.account,
           adminName: currentAdmin.name,
           password: currentAdmin.password,
           sessionId: id
@@ -1593,7 +1596,7 @@
       btn.disabled = true;
       try {
         const payload = isAdminCancel
-          ? { action: 'cancelRegistration', adminName: currentAdmin.name, password: currentAdmin.password, sessionId, regId }
+          ? { action: 'cancelRegistration', account: currentAdmin.account, adminName: currentAdmin.name, password: currentAdmin.password, sessionId, regId }
           : { action: 'selfCancelRegistration', sessionId, regId, cancelCode: codeInput };
 
         const res = await apiPost(payload);
