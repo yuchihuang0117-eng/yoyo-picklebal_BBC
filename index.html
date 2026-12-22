@@ -842,10 +842,11 @@
     }
 
     function formatSkillLabel(val) {
-      if (val === 'never') return '1. 沒打過';
-      if (val === 'slow') return '2. 喜歡打慢速來回';
-      if (val === 'fast') return '3. 喜歡打快速來回';
-      return val || '';
+      const v = String(val || '').trim();
+      if (v === 'never' || v === '1') return '1. 沒打過';
+      if (v === 'slow' || v === '2') return '2. 喜歡打慢速來回';
+      if (v === 'fast' || v === '3') return '3. 喜歡打快速來回';
+      return v;
     }
 
     function renderWorkspace() {
@@ -984,6 +985,54 @@
     document.getElementById('toggleRosterBtn').addEventListener('click', () => {
       isRosterExpanded = !isRosterExpanded;
       renderWorkspace();
+    });
+
+    document.getElementById('applyFixedToSessionBtn').addEventListener('click', async () => {
+      if (!selectedSessionId || !isAdmin || !currentAdmin) return;
+      if (!fixedRoster || fixedRoster.length === 0) {
+        showToast('⚠️ 目前固定名單是空的，請先在 FixedRoster 分頁新增');
+        return;
+      }
+
+      const existingNames = new Set((rosterData[selectedSessionId] || []).map(r => String(r.name || '').trim()));
+      const toAdd = fixedRoster.filter(m => m.name && !existingNames.has(String(m.name).trim()));
+
+      if (toAdd.length === 0) {
+        showToast('✅ 固定名單的人員都已經在本場名單中囉！');
+        return;
+      }
+
+      const btn = document.getElementById('applyFixedToSessionBtn');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = `帶入中 (0/${toAdd.length})...`;
+
+      let successCount = 0;
+      try {
+        for (let i = 0; i < toAdd.length; i++) {
+          const m = toAdd[i];
+          btn.textContent = `帶入中 (${i + 1}/${toAdd.length})...`;
+          const res = await apiPost({
+            action: 'register',
+            sessionId: selectedSessionId,
+            name: String(m.name).trim(),
+            visited: String(m.visited || 'yes').trim(),
+            skill: String(m.skill || 'slow').trim(),
+            paddle: String(m.paddle || 'own_or_borrow').trim(),
+            isFixed: true
+          });
+          if (res && res.ok) successCount++;
+        }
+        await syncFromCloud(false);
+        activeTab = 'confirmed';
+        renderWorkspace();
+        showToast(`⭐ 已成功帶入 ${successCount} 位固定名單！`);
+      } catch (err) {
+        showToast('⚠️ 帶入過程發生連線異常，請重新整理確認');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     });
 
     document.getElementById('tabConfirmed').addEventListener('click', () => {
