@@ -163,6 +163,8 @@
           <span id="ruleOpen"><strong class="text-teal-800">報名規則：</strong>每場正取上限 32 人；若額滿將自動排入備取。</span>
         </p>
       </div>
+    </section>
+
     <!-- 4. LINE Community Card -->
     <section class="rounded-2xl shadow-sm border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
@@ -617,8 +619,17 @@
 
         if (Array.isArray(data.sessions) && data.sessions.length > 0) {
           sessions = data.sessions.map(s => {
-            const iso = String(s.dateISO || '').slice(0, 10);
-            const d = iso ? parseISOToLocalDate(iso) : new Date();
+            const rawDate = String(s.dateISO || '');
+            let d;
+            let iso;
+            if (rawDate.includes('T')) {
+              // 修正 Google Sheets 回傳 UTC 時間 (如 2026-12-27T16:00:00.000Z) 導致少一天的問題
+              d = new Date(rawDate);
+              iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            } else {
+              iso = rawDate.slice(0, 10);
+              d = iso ? parseISOToLocalDate(iso) : new Date();
+            }
             return {
               id: s.id,
               dateISO: iso,
