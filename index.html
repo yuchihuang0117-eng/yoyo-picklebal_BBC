@@ -318,6 +318,20 @@
             </div>
           </div>
 
+          <!-- Self-Cancel Code -->
+          <div>
+            <label for="inputCancelCode" class="block text-sm font-bold text-slate-700 mb-1.5">
+              取消密碼（選填，建議填手機末4碼）
+            </label>
+            <input
+              type="text"
+              id="inputCancelCode"
+              maxlength="10"
+              placeholder="例如：5678（之後想自行取消報名時使用）"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition"
+            />
+          </div>
+
           <!-- Submit Button -->
           <button
             type="submit"
@@ -482,7 +496,16 @@
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
       <div class="w-14 h-14 rounded-full bg-rose-100 text-2xl flex items-center justify-center mx-auto mb-3">⚠️</div>
       <h3 class="text-lg font-extrabold text-slate-900 mb-2">確定要取消報名嗎？</h3>
-      <p id="cancelModalDesc" class="text-sm text-slate-600 mb-5"></p>
+      <p id="cancelModalDesc" class="text-sm text-slate-600 mb-4"></p>
+      <div id="selfCancelCodeWrapper" class="hidden mb-4 text-left">
+        <label for="cancelModalCodeInput" class="block text-xs font-bold text-slate-700 mb-1">請輸入當初設定的取消密碼</label>
+        <input
+          type="password"
+          id="cancelModalCodeInput"
+          placeholder="例如：5678"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+        />
+      </div>
       <div class="grid grid-cols-2 gap-3">
         <button type="button" id="cancelNoBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">再想想</button>
         <button type="button" id="cancelYesBtn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">確定取消</button>
@@ -1091,23 +1114,30 @@
               </p>
             </div>
           </div>
-          ${canManage ? `
-            <button
-              type="button"
-              data-id="${escapeHtml(item.id)}"
-              data-name="${escapeHtml(item.name)}"
-              class="cancel-reg-btn shrink-0 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold active:scale-95 transition"
-            >
-              ${t.cancelBtn}
-            </button>
-          ` : ''}
+          <button
+            type="button"
+            data-id="${escapeHtml(item.id)}"
+            data-name="${escapeHtml(item.name)}"
+            class="cancel-reg-btn shrink-0 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold active:scale-95 transition"
+          >
+            ${t.cancelBtn}
+          </button>
         `;
 
         const cancelBtnEl = card.querySelector('.cancel-reg-btn');
         if (cancelBtnEl) {
           cancelBtnEl.addEventListener('click', () => {
-            pendingCancel = { sessionId: session.id, regId: item.id, name: item.name };
-            document.getElementById('cancelModalDesc').textContent = `確定要取消「${item.name}」的報名嗎？若後方有備取將自動遞補。`;
+            pendingCancel = { sessionId: session.id, regId: item.id, name: item.name, isAdminCancel: canManage };
+            const codeWrap = document.getElementById('selfCancelCodeWrapper');
+            const codeInput = document.getElementById('cancelModalCodeInput');
+            codeInput.value = '';
+            if (canManage) {
+              codeWrap.classList.add('hidden');
+              document.getElementById('cancelModalDesc').textContent = `確定要取消「${item.name}」的報名嗎？若後方有備取將自動遞補。`;
+            } else {
+              codeWrap.classList.remove('hidden');
+              document.getElementById('cancelModalDesc').textContent = `若您是「${item.name}」本人，請輸入當初報名時設定的取消密碼。`;
+            }
             const modal = document.getElementById('cancelModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1409,6 +1439,7 @@
       if (!selectedSessionId) return;
 
       const name = document.getElementById('inputName').value.trim();
+      const cancelCode = document.getElementById('inputCancelCode').value.trim();
       const visitedInput = document.querySelector('input[name="visited"]:checked');
       const skillInput = document.querySelector('input[name="skill"]:checked');
       const paddleInput = document.querySelector('input[name="paddle"]:checked');
@@ -1425,7 +1456,8 @@
           visited: visitedInput.value,
           skill: skillInput.value,
           paddle: paddleInput.value,
-          isFixed: false
+          isFixed: false,
+          cancelCode
         });
         if (!res || !res.ok) {
           showToast(`❌ 報名失敗：${(res && res.error) || '請稍後再試'}`);
@@ -1461,17 +1493,23 @@
     });
 
     document.getElementById('cancelYesBtn').addEventListener('click', async () => {
-      if (!pendingCancel || !currentAdmin) return;
-      const { sessionId, regId, name } = pendingCancel;
+      if (!pendingCancel) return;
+      const { sessionId, regId, name, isAdminCancel } = pendingCancel;
       const btn = document.getElementById('cancelYesBtn');
+      const codeInput = document.getElementById('cancelModalCodeInput').value.trim();
+
+      if (!isAdminCancel && !codeInput) {
+        showToast('⚠️ 請輸入取消密碼');
+        return;
+      }
+
       btn.disabled = true;
       try {
-        const res = await apiPost({
-          action: 'cancelRegistration',
-          password: currentAdmin.password,
-          sessionId,
-          regId
-        });
+        const payload = isAdminCancel
+          ? { action: 'cancelRegistration', password: currentAdmin.password, sessionId, regId }
+          : { action: 'selfCancelRegistration', sessionId, regId, cancelCode: codeInput };
+
+        const res = await apiPost(payload);
         if (!res || !res.ok) {
           showToast(`❌ ${(res && res.error) || '取消失敗'}`);
           return;
