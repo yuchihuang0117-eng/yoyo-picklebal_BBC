@@ -559,17 +559,30 @@
   <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
       <div class="w-12 h-12 rounded-full bg-teal-100 text-xl flex items-center justify-center mx-auto mb-3">🔐</div>
-      <h3 class="text-lg font-extrabold text-teal-900 text-center mb-1">管理員驗證</h3>
-      <p class="text-xs text-slate-500 text-center mb-4">輸入您在 Google 試算表 Admins 分頁設定的密碼，即可解鎖管理權限</p>
+      <h3 class="text-lg font-extrabold text-teal-900 text-center mb-1">團長與管理員登入</h3>
+      <p class="text-xs text-slate-500 text-center mb-4">請輸入登入帳號與密碼，即可解鎖管理權限</p>
       <form id="adminLoginForm" class="space-y-3">
-        <input
-          type="password"
-          id="adminPasswordInput"
-          required
-          placeholder="請輸入管理密碼"
-          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-        />
-        <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 text-center">密碼錯誤，請再試一次</p>
+        <div>
+          <label for="adminAccountInput" class="block text-xs font-bold text-slate-700 mb-1">登入帳號</label>
+          <input
+            type="text"
+            id="adminAccountInput"
+            required
+            placeholder="請輸入您設定的登入帳號"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-slate-700 mb-1">管理密碼</label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            required
+            placeholder="請輸入管理密碼"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 text-center">帳號或密碼錯誤，請再試一次</p>
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button type="button" id="adminLoginCancelBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
           <button type="submit" id="adminLoginSubmitBtn" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">解鎖</button>
@@ -580,7 +593,7 @@
 
   <!-- Host Application Modal -->
   <div id="hostApplyModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-extrabold text-amber-800 flex items-center gap-2">
           <span>👑</span> 申請成為團長
@@ -588,7 +601,7 @@
         <button type="button" id="closeHostApplyModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
       </div>
       <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-        填寫以下資料送出申請，待管理員審核通過後，即可使用您設定的密碼登入並開團。
+        填寫以下資料送出申請，待管理員審核通過後，即可使用您設定的「登入帳號」與「密碼」登入並開團。
       </p>
       <form id="hostApplyForm" class="space-y-3">
         <div>
@@ -596,15 +609,19 @@
           <input type="text" id="applyHostName" required placeholder="例如：小福" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
         <div>
-          <label for="applyHostCommunity" class="block text-xs font-bold text-slate-700 mb-1">2. 都在哪個社群找人 *</label>
+          <label for="applyHostAccount" class="block text-xs font-bold text-slate-700 mb-1">2. 登入帳號（審核通過後登入用） *</label>
+          <input type="text" id="applyHostAccount" required placeholder="例如：yoyo_xiaofu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+        <div>
+          <label for="applyHostCommunity" class="block text-xs font-bold text-slate-700 mb-1">3. 都在哪個社群找人 *</label>
           <input type="text" id="applyHostCommunity" required placeholder="例如：YO-YO週一好球 LINE 社群" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
         <div>
-          <label for="applyHostKeyword" class="block text-xs font-bold text-slate-700 mb-1">3. 回答關鍵字（方便管理員審核通過） *</label>
+          <label for="applyHostKeyword" class="block text-xs font-bold text-slate-700 mb-1">4. 回答關鍵字（方便管理員審核通過） *</label>
           <input type="text" id="applyHostKeyword" required placeholder="請輸入通關關鍵字或驗證資訊" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
         <div>
-          <label for="applyHostPassword" class="block text-xs font-bold text-slate-700 mb-1">4. 後續管理的密碼 *</label>
+          <label for="applyHostPassword" class="block text-xs font-bold text-slate-700 mb-1">5. 後續管理的密碼 *</label>
           <input type="password" id="applyHostPassword" required placeholder="請設定未來登入管理用的密碼" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
         <div class="grid grid-cols-2 gap-3 pt-2">
@@ -925,157 +942,143 @@
           if (!fixedId || !currentAdmin) return;
           btn.disabled = true;
           try {
-            const res = await apiPost({ action: 'deleteFixedMember', password: currentAdmin.password, fixedId });
+            const res = await apiPost({ action: 'deleteFixedMember', adminName: currentAdmin.name, password: currentAdmin.password, fixedId });
             if (!res || !res.ok) {
-              showToast(`❌ ${(res && res.error) || '刪除失敗'}`);
+              showToast((res && res.error) ? res.error : '刪除失敗');
               return;
             }
-            showToast('🗑️ 已刪除固定成員');
-            await syncFromCloud(false);
+            fixedRoster = fixedRoster.filter(x => String(x.id) !== String(fixedId));
             renderFixedModalList();
             updateFixedGroupDropdown();
+            showToast('已刪除固定成員');
           } catch (err) {
-            showToast('⚠️ 連線失敗，請稍後再試');
+            showToast('連線失敗，請稍後再試');
+          } finally {
+            btn.disabled = false;
           }
         });
       });
     }
 
     function updateAdminUI() {
-      const t = i18n[currentLang];
-      const adminBtn = document.getElementById('adminToggleBtn');
-      document.getElementById('adminToggleIcon').textContent = isAdmin ? '🔓' : '🔒';
-      document.getElementById('adminToggleText').textContent = isAdmin && currentAdmin
-        ? `${currentAdmin.name} (${currentAdmin.role === 'SUPER_ADMIN' ? '總召' : '團主'}) 登出`
-        : t.adminLogin;
-      adminBtn.className = isAdmin
-        ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 shadow-sm text-sm font-bold text-amber-900 hover:bg-amber-200 active:scale-95 transition'
-        : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-sm font-semibold text-slate-600 hover:bg-slate-50 active:scale-95 transition';
+      const btn = document.getElementById('adminToggleBtn');
+      const icon = document.getElementById('adminToggleIcon');
+      const text = document.getElementById('adminToggleText');
+      const addBtn = document.getElementById('openAddSessionBtn');
+      const fixedBtn = document.getElementById('openFixedListBtn');
+      const adminRosterBar = document.getElementById('adminRosterBar');
 
-      document.getElementById('openFixedListBtn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('openAddSessionBtn').classList.toggle('hidden', !isAdmin);
-      const currentSession = sessions.find(s => s.id === selectedSessionId);
-      document.getElementById('adminRosterBar').classList.toggle('hidden', !canManageSession(currentSession));
-      updateFixedGroupDropdown();
+      if (isAdmin && currentAdmin) {
+        icon.textContent = '🔓';
+        text.textContent = `${currentAdmin.name} (登出)`;
+        btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+        btn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        addBtn.classList.remove('hidden');
+        fixedBtn.classList.remove('hidden');
+        updateFixedGroupDropdown();
+      } else {
+        icon.textContent = '🔒';
+        text.textContent = '團長與管理員登入';
+        btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+        btn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        addBtn.classList.add('hidden');
+        fixedBtn.classList.add('hidden');
+        if (adminRosterBar) adminRosterBar.classList.add('hidden');
+      }
     }
 
     function renderSessions() {
       const grid = document.getElementById('sessionGrid');
-      const t = i18n[currentLang];
-      grid.innerHTML = '';
-
-      if (sessions.length === 0) {
-        grid.innerHTML = `
-          <div class="sm:col-span-2 text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">
-            目前尚無開放報名的場次，請稍後再來或由管理員新增場次。
-          </div>
-        `;
-        return;
-      }
-
+      const clearBtn = document.getElementById('clearSearchBtn');
       const q = searchQuery.trim().toLowerCase();
-      const filteredSessions = q
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      const filtered = q
         ? sessions.filter(s => {
-            const haystack = [
-              s.lineName,
-              s.hostName,
-              s.note,
-              s.dateISO,
-              s.mmdd,
-              s.time,
-              getWeekdayLabel(s.dayOfWeek)
-            ].join(' ').toLowerCase();
+            const haystack = [s.dateISO, s.mmdd, s.time, s.note, s.hostName, s.lineName].join(' ').toLowerCase();
             return haystack.includes(q);
           })
         : sessions;
 
-      if (filteredSessions.length === 0) {
-        grid.innerHTML = `
-          <div class="sm:col-span-2 text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">
-            找不到符合「${escapeHtml(searchQuery)}」的球團場次，請試試其他關鍵字。
-          </div>
-        `;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="sm:col-span-2 text-center py-8 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">${
+          q ? `找不到符合「${escapeHtml(searchQuery)}」的場次` : '目前尚無開放報名的場次，請稍後再來或由團長新增場次。'
+        }</div>`;
         return;
       }
 
-      filteredSessions.forEach(session => {
-        const list = rosterData[session.id] || [];
-        const cap = getSessionCap(session);
+      grid.innerHTML = '';
+      filtered.forEach(s => {
+        const list = rosterData[s.id] || [];
+        const cap = getSessionCap(s);
         const confirmedCount = Math.min(list.length, cap);
         const waitlistCount = Math.max(0, list.length - cap);
+        const isSelected = s.id === selectedSessionId;
         const isFull = list.length >= cap;
-        const isSelected = session.id === selectedSessionId;
+        const weekday = getWeekdayLabel(s.dayOfWeek);
 
         const wrapper = document.createElement('div');
         wrapper.className = 'relative';
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.disabled = session.isPast;
-        btn.className = [
-          'w-full text-left rounded-2xl p-4 border-2 transition shadow-sm',
-          session.isPast
-            ? 'bg-slate-100 border-slate-200 opacity-70 cursor-not-allowed'
-            : isSelected
-              ? 'bg-teal-50 border-teal-600 ring-2 ring-teal-200'
-              : 'bg-white border-slate-200 hover:border-teal-300 active:scale-[0.99]'
-        ].join(' ');
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `w-full text-left p-4 rounded-2xl border transition active:scale-[0.99] ${
+          isSelected
+            ? 'bg-teal-50/90 border-teal-600 ring-2 ring-teal-500/30 shadow-md'
+            : 'bg-white/95 border-slate-200 hover:border-teal-400 shadow-sm'
+        }`;
 
-        const dayLabel = getWeekdayLabel(session.dayOfWeek);
-        const statusText = session.isPast ? '已結束' : (isFull ? '已額滿 (可備取)' : '開放報名');
-        const statusClass = session.isPast
+        const badgeClass = s.isPast
           ? 'bg-slate-200 text-slate-600'
           : isFull
             ? 'bg-amber-100 text-amber-800'
             : 'bg-emerald-100 text-emerald-800';
+        const badgeText = s.isPast ? '已結束' : isFull ? '已額滿 (可備取)' : '開放報名';
 
-        btn.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-base font-extrabold ${session.isPast ? 'text-slate-500' : 'text-teal-900'}">
-              ${escapeHtml(dayLabel)} ${escapeHtml(session.mmdd)}
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusClass}">
-              ${statusText}
-            </span>
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1.5 pr-6">
+            <span class="text-base font-black text-teal-950">${weekday} ${escapeHtml(s.mmdd)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${badgeClass}">${badgeText}</span>
           </div>
-          <div class="text-xs ${session.isPast ? 'text-slate-400' : 'text-slate-600'} font-medium mb-1">
-            🕒 ${escapeHtml(session.time)}${session.hostName ? ` ｜ 👤 ${escapeHtml(session.hostName)}` : ''} ｜ 💵 $${session.fee}/人
+          <div class="text-xs text-slate-600 space-y-1">
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>🕒 ${escapeHtml(s.time)}</span>
+              <span class="text-slate-300">|</span>
+              <span>👤 ${escapeHtml(s.hostName)}</span>
+              <span class="text-slate-300">|</span>
+              <span>💵 $${Number(s.fee || 0)}/人</span>
+            </p>
+            ${s.note ? `<p class="text-teal-700 font-medium truncate">📍 ${escapeHtml(s.note)}</p>` : ''}
           </div>
-          ${session.lineName ? `<div class="text-[11px] font-bold text-green-700 mb-1 truncate">💬 ${escapeHtml(session.lineName)}</div>` : ''}
-          ${session.note ? `<div class="text-[11px] ${session.isPast ? 'text-slate-400' : 'text-teal-700'} mb-2 truncate">📍 ${escapeHtml(session.note)}</div>` : ''}
-          <div class="flex items-center gap-3 text-xs font-bold pt-2 border-t ${session.isPast ? 'border-slate-200 text-slate-400' : 'border-slate-100 text-slate-700'}">
-            <span>${t.confirmedShort} <strong class="${isFull && !session.isPast ? 'text-amber-600' : 'text-teal-700'}">${confirmedCount}</strong> / ${cap}</span>
+          <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center gap-3 text-xs font-bold">
+            <span class="text-slate-700">正取 <span class="text-teal-700">${confirmedCount}</span> / ${cap}</span>
             <span class="text-slate-300">|</span>
-            <span>${t.waitlistShort} <strong class="text-amber-600">${waitlistCount}</strong></span>
+            <span class="text-slate-700">備取 <span class="text-amber-600">${waitlistCount}</span></span>
           </div>
         `;
 
-        if (!session.isPast) {
-          btn.addEventListener('click', () => {
-            if (selectedSessionId !== session.id) {
-              selectedSessionId = session.id;
-              isRosterExpanded = false;
-              renderSessions();
-              renderWorkspace();
-            }
-          });
-        }
+        card.addEventListener('click', () => {
+          selectedSessionId = s.id;
+          renderSessions();
+          renderWorkspace();
+          const ws = document.getElementById('workspaceSection');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        wrapper.appendChild(card);
 
-        wrapper.appendChild(btn);
-
-        if (session.isCustom && canManageSession(session)) {
+        if (canManageSession(s)) {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.title = '刪除場次';
-          delBtn.className = 'absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md flex items-center justify-center active:scale-95 transition';
+          delBtn.className = 'absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md flex items-center justify-center transition';
           delBtn.textContent = '✕';
+          delBtn.title = '刪除此場次';
           delBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            pendingDeleteSession = { id: session.id, label: `${dayLabel} ${session.mmdd}` };
-            document.getElementById('deleteSessionDesc').textContent = `刪除「${dayLabel} ${session.mmdd} ${session.time}」後將無法復原。`;
-            const modal = document.getElementById('deleteSessionModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            pendingDeleteSession = s;
+            document.getElementById('deleteSessionDesc').textContent = `場次：${weekday} ${s.mmdd} ${s.time}（刪除後無法復原）`;
+            const m = document.getElementById('deleteSessionModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
           });
           wrapper.appendChild(delBtn);
         }
@@ -1085,74 +1088,55 @@
     }
 
     function renderWorkspace() {
-      const workspace = document.getElementById('workspaceSection');
+      const ws = document.getElementById('workspaceSection');
       const feeCard = document.getElementById('feeBadgeCard');
       const paddleCard = document.getElementById('paddleBadgeCard');
       const courtCard = document.getElementById('courtBadgeCard');
       const rulesCard = document.getElementById('scheduleRulesCard');
       const capHint = document.getElementById('capHint');
-      const session = sessions.find(s => s.id === selectedSessionId);
-      const lineTitleEl = document.getElementById('lineTitle');
-      const lineDescEl = document.getElementById('lineDesc');
-      const lineJoinBtnEl = document.getElementById('lineJoinBtn');
 
+      const session = sessions.find(s => s.id === selectedSessionId);
       if (!session) {
-        workspace.classList.add('hidden');
-        if (feeCard) feeCard.classList.add('hidden');
-        if (courtCard) courtCard.classList.add('hidden');
-        if (rulesCard) rulesCard.classList.add('hidden');
-        if (capHint) capHint.classList.add('hidden');
-        if (paddleCard) paddleCard.classList.add('sm:col-span-2');
-        if (lineTitleEl) lineTitleEl.innerHTML = `<span>💬</span> 加入 ${escapeHtml(DEFAULT_LINE_NAME)}`;
-        if (lineDescEl) lineDescEl.textContent = '您已被邀請加入「YO-YO週一好球！跨世代匹克同樂會」！點選右側按鈕加入社群，即時掌握場次與備取遞補通知。';
-        if (lineJoinBtnEl) lineJoinBtnEl.href = DEFAULT_LINE_URL;
+        ws.classList.add('hidden');
+        feeCard.classList.add('hidden');
+        courtCard.classList.add('hidden');
+        rulesCard.classList.add('hidden');
+        capHint.classList.add('hidden');
+        paddleCard.classList.add('sm:col-span-2');
+        document.getElementById('lineTitle').innerHTML = `<span>💬</span> 加入 ${escapeHtml(DEFAULT_LINE_NAME)}`;
+        document.getElementById('lineJoinBtn').href = DEFAULT_LINE_URL;
         return;
       }
 
-      workspace.classList.remove('hidden');
+      ws.classList.remove('hidden');
+      feeCard.classList.remove('hidden');
+      courtCard.classList.remove('hidden');
+      rulesCard.classList.remove('hidden');
+      capHint.classList.remove('hidden');
+      paddleCard.classList.remove('sm:col-span-2');
 
-      const dayLabel = getWeekdayLabel(session.dayOfWeek);
       const cap = getSessionCap(session);
-      const fee = session.fee !== undefined && session.fee !== '' ? session.fee : 60;
+      const fee = Number(session.fee || 0);
+      const weekday = getWeekdayLabel(session.dayOfWeek);
 
-      // 依點選場次更新專屬 LINE 社群名稱與連結
-      const activeLineName = session.lineName || DEFAULT_LINE_NAME;
-      const activeLineUrl = session.lineUrl || DEFAULT_LINE_URL;
-      if (lineTitleEl) lineTitleEl.innerHTML = `<span>💬</span> 加入 ${escapeHtml(activeLineName)}`;
-      if (lineDescEl) lineDescEl.textContent = `點選右側按鈕即可加入本場團主（${session.hostName || '總召'}）的「${activeLineName}」，掌握場次與備取遞補通知。`;
-      if (lineJoinBtnEl) lineJoinBtnEl.href = activeLineUrl;
+      document.getElementById('badgeFeeTitle').textContent = `費用：1人 $${fee}元`;
+      document.getElementById('badgeCourtTitle').textContent = `場地與人數上限：上限 ${cap} 人`;
+      document.getElementById('badgeCourtNote').textContent = session.note || `本場團主：${session.hostName}`;
+      document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${weekday} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
+      document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。`;
+      capHint.textContent = `本場正取上限 ${cap} 人`;
 
-      // 依點選的場次動態顯示費用、場地/人數上限與活動時間規則
-      if (capHint) {
-        capHint.classList.remove('hidden');
-        capHint.textContent = `本場正取上限 ${cap} 人`;
-      }
-      if (feeCard) {
-        feeCard.classList.remove('hidden');
-        document.getElementById('badgeFeeTitle').textContent = `費用：1人 $${fee}元`;
-      }
-      if (paddleCard) {
-        paddleCard.classList.remove('sm:col-span-2');
-      }
-      if (courtCard) {
-        courtCard.classList.remove('hidden');
-        document.getElementById('badgeCourtTitle').textContent = `本場人數上限：${cap} 人｜團主：${session.hostName || '總召'}`;
-        document.getElementById('badgeCourtNote').textContent = session.note || '歡迎新手與球友一起輕鬆享受跨世代匹克同樂！';
-      }
-      if (rulesCard) {
-        rulesCard.classList.remove('hidden');
-        document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${escapeHtml(dayLabel)} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
-        document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。`;
-      }
+      const lineName = session.lineName || DEFAULT_LINE_NAME;
+      const lineUrl = session.lineUrl || DEFAULT_LINE_URL;
+      document.getElementById('lineTitle').innerHTML = `<span>💬</span> 加入 ${escapeHtml(lineName)}`;
+      document.getElementById('lineJoinBtn').href = lineUrl;
 
-      document.getElementById('selectedSessionText').textContent = `${dayLabel} ${session.mmdd} ${session.time}`;
+      document.getElementById('selectedSessionText').textContent = `${weekday} ${session.mmdd} ${session.time}`;
+      document.getElementById('selectedSessionBadge').textContent = session.isPast ? '已結束' : '報名中';
+
       const list = rosterData[session.id] || [];
       const confirmed = list.slice(0, cap);
       const waitlist = list.slice(cap);
-      const isFull = list.length >= cap;
-
-      const badge = document.getElementById('selectedSessionBadge');
-      badge.textContent = session.isPast ? '已結束' : (isFull ? '已額滿 (可排備取)' : '報名中');
 
       document.getElementById('rosterSummaryStats').innerHTML = `
         正取 <span class="text-teal-700 text-base">${confirmed.length}</span> / ${cap} 人
@@ -1162,104 +1146,53 @@
       document.getElementById('confirmedCountBadge').textContent = confirmed.length;
       document.getElementById('waitlistCountBadge').textContent = waitlist.length;
 
-      const panel = document.getElementById('rosterCollapsiblePanel');
-      const toggleBtn = document.getElementById('toggleRosterBtn');
-      const toggleText = document.getElementById('toggleRosterBtnText');
-      const chevron = document.getElementById('toggleRosterChevron');
-      panel.classList.toggle('hidden', !isRosterExpanded);
-      toggleBtn.setAttribute('aria-expanded', String(isRosterExpanded));
-      toggleText.textContent = isRosterExpanded ? '隱藏名單' : '查看正取 / 備取名單 (點此展開)';
-      chevron.classList.toggle('rotate-180', isRosterExpanded);
-
-      const tabConfirmed = document.getElementById('tabConfirmed');
-      const tabWaitlist = document.getElementById('tabWaitlist');
-      const confirmedContainer = document.getElementById('confirmedListContainer');
-      const waitlistContainer = document.getElementById('waitlistContainer');
-
-      if (activeTab === 'confirmed') {
-        tabConfirmed.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-800 shadow-sm transition';
-        tabWaitlist.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-teal-800 transition';
-        confirmedContainer.classList.remove('hidden');
-        waitlistContainer.classList.add('hidden');
+      const adminRosterBar = document.getElementById('adminRosterBar');
+      if (canManageSession(session)) {
+        adminRosterBar.classList.remove('hidden');
+        updateFixedGroupDropdown();
       } else {
-        tabWaitlist.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white text-amber-700 shadow-sm transition';
-        tabConfirmed.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-teal-800 transition';
-        confirmedContainer.classList.add('hidden');
-        waitlistContainer.classList.remove('hidden');
+        adminRosterBar.classList.add('hidden');
       }
 
-      renderRosterCards(confirmedContainer, confirmed, 'confirmed', session);
-      renderRosterCards(waitlistContainer, waitlist, 'waitlist', session);
-      updateAdminUI();
+      renderRosterList(document.getElementById('confirmedListContainer'), confirmed, session, false);
+      renderRosterList(document.getElementById('waitlistContainer'), waitlist, session, true);
     }
 
-    function renderRosterCards(container, items, type, session) {
-      const t = i18n[currentLang];
-      container.innerHTML = '';
-
-      if (!items || items.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-6 text-sm text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-            ${type === 'confirmed' ? '目前尚無正取報名資料' : '目前尚無備取名單'}
-          </div>
-        `;
+    function renderRosterList(container, list, session, isWaitlist) {
+      if (!list || list.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 text-xs text-slate-400">目前尚無${isWaitlist ? '備取' : '正取'}報名資料</div>`;
         return;
       }
-
-      const canManage = canManageSession(session);
-      items.forEach((item, idx) => {
+      container.innerHTML = '';
+      list.forEach((p, idx) => {
         const card = document.createElement('div');
-        card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm';
-
-        const numBadgeClass = type === 'confirmed'
-          ? 'bg-teal-100 text-teal-800'
-          : 'bg-amber-100 text-amber-800';
+        card.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 shadow-xs';
+        const visitedText = p.visited === 'first' ? '第一次來' : '來過';
+        const paddleText = p.paddle === 'rent' ? '租借球拍' : '自備/借拍';
+        const fixedBadge = p.isFixed ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">固定</span>' : '';
 
         card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-7 h-7 rounded-full ${numBadgeClass} text-xs font-extrabold flex items-center justify-center shrink-0">
-              ${idx + 1}
-            </span>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-full ${isWaitlist ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'} text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
             <div class="min-w-0">
-              <p class="text-sm font-bold text-slate-800 truncate">
-                ${escapeHtml(item.name)}
-                ${item.isFixed ? '<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">固定</span>' : ''}
-              </p>
-              <p class="text-[11px] text-slate-500 truncate">
-                ${item.visited === 'yes' ? '來過' : '第一次來'} · ${escapeHtml(formatSkillLabel(item.skill))} · ${item.paddle === 'rent' ? '租借球拍' : '自備/借拍'}
-              </p>
+              <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(p.name)}${fixedBadge}</p>
+              <p class="text-[11px] text-slate-500 truncate">${visitedText} · ${escapeHtml(formatSkillLabel(p.skill))} · ${paddleText}</p>
             </div>
           </div>
-          <button
-            type="button"
-            data-id="${escapeHtml(item.id)}"
-            data-name="${escapeHtml(item.name)}"
-            class="cancel-reg-btn shrink-0 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold active:scale-95 transition"
-          >
-            ${t.cancelBtn}
-          </button>
+          <button type="button" class="cancel-reg-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 transition">取消報名</button>
         `;
 
-        const cancelBtnEl = card.querySelector('.cancel-reg-btn');
-        if (cancelBtnEl) {
-          cancelBtnEl.addEventListener('click', () => {
-            pendingCancel = { sessionId: session.id, regId: item.id, name: item.name, isAdminCancel: canManage };
-            const codeWrap = document.getElementById('selfCancelCodeWrapper');
-            const codeInput = document.getElementById('cancelModalCodeInput');
-            codeInput.value = '';
-            if (canManage) {
-              codeWrap.classList.add('hidden');
-              document.getElementById('cancelModalDesc').textContent = `確定要取消「${item.name}」的報名嗎？若後方有備取將自動遞補。`;
-            } else {
-              codeWrap.classList.remove('hidden');
-              document.getElementById('cancelModalDesc').textContent = `若您是「${item.name}」本人，請輸入當初報名時設定的取消密碼。`;
-            }
-            const modal = document.getElementById('cancelModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-          });
-        }
-
+        card.querySelector('.cancel-reg-btn').addEventListener('click', () => {
+          const isAdminCancel = canManageSession(session);
+          pendingCancel = { sessionId: session.id, regId: p.id, name: p.name, isAdminCancel };
+          document.getElementById('cancelModalDesc').textContent = `確定要取消「${p.name}」的報名嗎？取消後備取將自動遞補。`;
+          const codeWrap = document.getElementById('selfCancelCodeWrapper');
+          document.getElementById('cancelModalCodeInput').value = '';
+          codeWrap.classList.toggle('hidden', isAdminCancel);
+          const m = document.getElementById('cancelModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
         container.appendChild(card);
       });
     }
@@ -1274,86 +1207,107 @@
       renderWorkspace();
     });
 
+    document.getElementById('sessionSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderSessions();
+    });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchQuery = '';
+      document.getElementById('sessionSearchInput').value = '';
+      renderSessions();
+    });
+
     document.getElementById('toggleRosterBtn').addEventListener('click', () => {
       isRosterExpanded = !isRosterExpanded;
-      renderWorkspace();
+      document.getElementById('rosterCollapsiblePanel').classList.toggle('hidden', !isRosterExpanded);
+      document.getElementById('toggleRosterBtn').setAttribute('aria-expanded', String(isRosterExpanded));
+      document.getElementById('toggleRosterBtnText').textContent = isRosterExpanded ? '隱藏名單' : '查看正取 / 備取名單 (點此展開)';
+      document.getElementById('toggleRosterChevron').classList.toggle('rotate-180', isRosterExpanded);
     });
 
     document.getElementById('tabConfirmed').addEventListener('click', () => {
       activeTab = 'confirmed';
-      renderWorkspace();
+      document.getElementById('tabConfirmed').classList.add('bg-white', 'text-teal-800', 'shadow-sm');
+      document.getElementById('tabWaitlist').classList.remove('bg-white', 'text-teal-800', 'shadow-sm');
+      document.getElementById('confirmedListContainer').classList.remove('hidden');
+      document.getElementById('waitlistContainer').classList.add('hidden');
     });
-
     document.getElementById('tabWaitlist').addEventListener('click', () => {
       activeTab = 'waitlist';
-      renderWorkspace();
+      document.getElementById('tabWaitlist').classList.add('bg-white', 'text-teal-800', 'shadow-sm');
+      document.getElementById('tabConfirmed').classList.remove('bg-white', 'text-teal-800', 'shadow-sm');
+      document.getElementById('waitlistContainer').classList.remove('hidden');
+      document.getElementById('confirmedListContainer').classList.add('hidden');
     });
 
-    const searchInputEl = document.getElementById('sessionSearchInput');
-    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
-    if (searchInputEl && clearSearchBtnEl) {
-      searchInputEl.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        clearSearchBtnEl.classList.toggle('hidden', !searchQuery);
-        renderSessions();
-      });
-      clearSearchBtnEl.addEventListener('click', () => {
-        searchQuery = '';
-        searchInputEl.value = '';
-        clearSearchBtnEl.classList.add('hidden');
-        renderSessions();
-      });
-    }
-
-    document.getElementById('newSessionLocationPreset').addEventListener('change', (e) => {
-      const customEl = document.getElementById('newSessionLocationCustom');
-      if (e.target.value === '__custom__') {
-        customEl.classList.remove('hidden');
-        customEl.required = true;
-      } else {
-        customEl.classList.add('hidden');
-        customEl.required = false;
+    // Host Application Modal
+    document.getElementById('hostApplyBtn').addEventListener('click', () => {
+      const m = document.getElementById('hostApplyModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    const closeHostApply = () => {
+      const m = document.getElementById('hostApplyModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    document.getElementById('closeHostApplyModal').addEventListener('click', closeHostApply);
+    document.getElementById('cancelHostApplyBtn').addEventListener('click', closeHostApply);
+    document.getElementById('hostApplyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitHostApplyBtn');
+      btn.disabled = true;
+      btn.textContent = '送出中...';
+      try {
+        const res = await apiPost({
+          action: 'applyHost',
+          name: document.getElementById('applyHostName').value.trim(),
+          account: document.getElementById('applyHostAccount').value.trim(),
+          community: document.getElementById('applyHostCommunity').value.trim(),
+          keyword: document.getElementById('applyHostKeyword').value.trim(),
+          password: document.getElementById('applyHostPassword').value.trim()
+        });
+        if (res && res.ok) {
+          closeHostApply();
+          e.target.reset();
+          showToast('✅ 已送出申請！待管理員審核通過後即可用帳號登入');
+        } else {
+          showToast((res && res.error) ? res.error : '申請失敗，請稍後再試');
+        }
+      } catch (err) {
+        showToast('連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出申請';
       }
     });
 
-    document.getElementById('openAddSessionBtn').addEventListener('click', () => {
-      const modal = document.getElementById('addSessionModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    });
-
-    document.getElementById('closeAddSessionModal').addEventListener('click', closeAddSessionModal);
-    document.getElementById('cancelAddSessionBtn').addEventListener('click', closeAddSessionModal);
-
+    // Fixed Roster Modal
     document.getElementById('openFixedListBtn').addEventListener('click', () => {
       renderFixedModalList();
-      const modal = document.getElementById('fixedListModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('fixedListModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     });
-
     document.getElementById('closeFixedListModal').addEventListener('click', () => {
-      const modal = document.getElementById('fixedListModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('fixedListModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     });
-
     document.getElementById('addFixedMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin || !currentAdmin) return;
+      if (!currentAdmin) return;
       const groupName = document.getElementById('fixedGroupInput').value.trim();
       const name = document.getElementById('fixedNameInput').value.trim();
       const visited = document.getElementById('fixedVisitedInput').value;
       const skill = document.getElementById('fixedSkillInput').value;
       const paddle = document.getElementById('fixedPaddleInput').value;
-      if (!groupName || !name) return;
-
       const btn = document.getElementById('addFixedMemberBtn');
       btn.disabled = true;
-      btn.textContent = '新增中...';
       try {
         const res = await apiPost({
           action: 'addFixedMember',
+          adminName: currentAdmin.name,
           password: currentAdmin.password,
           groupName,
           name,
@@ -1361,70 +1315,64 @@
           skill,
           paddle
         });
-        if (!res || !res.ok) {
-          showToast(`❌ ${(res && res.error) || '新增失敗'}`);
-          return;
+        if (res && res.ok) {
+          fixedRoster.push({ id: res.id, name, visited, skill, paddle, groupName, owner: res.owner || currentAdmin.name });
+          document.getElementById('fixedNameInput').value = '';
+          renderFixedModalList();
+          updateFixedGroupDropdown();
+          showToast(`⭐ 已新增固定成員：${name}`);
+        } else {
+          showToast((res && res.error) ? res.error : '新增失敗');
         }
-        document.getElementById('fixedNameInput').value = '';
-        showToast(`✅ 已新增「${name}」至 ${groupName}`);
-        await syncFromCloud(false);
-        renderFixedModalList();
-        updateFixedGroupDropdown();
       } catch (err) {
-        showToast('⚠️ 連線失敗，請稍後再試');
+        showToast('連線失敗，請稍後再試');
       } finally {
         btn.disabled = false;
-        btn.textContent = '+ 新增固定成員';
       }
     });
 
+    // Apply Fixed Group to Session
     document.getElementById('applyFixedToSessionBtn').addEventListener('click', async () => {
-      if (!isAdmin || !currentAdmin || !selectedSessionId) return;
-      const groupName = document.getElementById('applyFixedGroupSelect').value;
-      if (!groupName) {
-        showToast('⚠️ 請先在「⭐ 固定名單」建立群組');
+      const session = sessions.find(s => s.id === selectedSessionId);
+      if (!session || !currentAdmin) return;
+      const targetGroup = document.getElementById('applyFixedGroupSelect').value;
+      if (!targetGroup) {
+        showToast('請先建立或選擇固定群組');
         return;
       }
-      const groupMembers = getMyFixedRoster().filter(m => (String(m.groupName || '預設群組').trim() || '預設群組') === groupName);
-      if (groupMembers.length === 0) {
-        showToast('⚠️ 這個群組目前沒有成員');
-        return;
-      }
-      const existingNames = new Set((rosterData[selectedSessionId] || []).map(r => String(r.name || '').trim()));
-      const toAdd = groupMembers.filter(m => !existingNames.has(String(m.name || '').trim()));
+      const groupMembers = getMyFixedRoster().filter(m => (String(m.groupName || '預設群組').trim() || '預設群組') === targetGroup);
+      const existingNames = new Set((rosterData[session.id] || []).map(r => String(r.name).trim()));
+      const toAdd = groupMembers.filter(m => !existingNames.has(String(m.name).trim()));
       if (toAdd.length === 0) {
-        showToast(`ℹ️ 「${groupName}」成員皆已在本場名單中`);
+        showToast('此群組成員皆已在報名名單中');
         return;
       }
-
       const btn = document.getElementById('applyFixedToSessionBtn');
       btn.disabled = true;
-      btn.textContent = `帶入中 (0/${toAdd.length})...`;
-      let added = 0;
+      btn.textContent = '帶入中...';
       try {
         for (const m of toAdd) {
-          const res = await apiPost({
+          await apiPost({
             action: 'register',
-            sessionId: selectedSessionId,
+            sessionId: session.id,
             name: m.name,
             visited: m.visited || 'yes',
             skill: m.skill || 'slow',
             paddle: m.paddle || 'own_or_borrow',
             isFixed: true
           });
-          if (res && res.ok) added++;
-          btn.textContent = `帶入中 (${added}/${toAdd.length})...`;
         }
-        showToast(`✅ 已從「${groupName}」帶入 ${added} 位固定成員`);
         await syncFromCloud(false);
+        showToast(`✅ 已成功帶入「${targetGroup}」共 ${toAdd.length} 位球友`);
       } catch (err) {
-        showToast('⚠️ 帶入過程中發生連線異常');
+        showToast('帶入過程發生錯誤，請稍後再試');
       } finally {
         btn.disabled = false;
         btn.textContent = '帶入固定名單';
       }
     });
 
+    // Admin Login / Logout
     document.getElementById('adminToggleBtn').addEventListener('click', () => {
       if (isAdmin) {
         isAdmin = false;
@@ -1432,14 +1380,15 @@
         updateAdminUI();
         renderSessions();
         renderWorkspace();
-        showToast('已登出管理員模式');
+        showToast('已登出管理模式');
       } else {
+        document.getElementById('adminAccountInput').value = '';
         document.getElementById('adminPasswordInput').value = '';
         document.getElementById('adminLoginError').classList.add('hidden');
         const modal = document.getElementById('adminLoginModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+        setTimeout(() => document.getElementById('adminAccountInput').focus(), 50);
       }
     });
 
@@ -1449,57 +1398,9 @@
       modal.classList.remove('flex');
     });
 
-    function closeHostApplyModal() {
-      const modal = document.getElementById('hostApplyModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('hostApplyBtn').addEventListener('click', () => {
-      const modal = document.getElementById('hostApplyModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    });
-
-    document.getElementById('closeHostApplyModal').addEventListener('click', closeHostApplyModal);
-    document.getElementById('cancelHostApplyBtn').addEventListener('click', closeHostApplyModal);
-
-    document.getElementById('hostApplyForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('applyHostName').value.trim();
-      const community = document.getElementById('applyHostCommunity').value.trim();
-      const keyword = document.getElementById('applyHostKeyword').value.trim();
-      const password = document.getElementById('applyHostPassword').value.trim();
-      if (!name || !community || !keyword || !password) return;
-
-      const btn = document.getElementById('submitHostApplyBtn');
-      btn.disabled = true;
-      btn.textContent = '送出中...';
-      try {
-        const res = await apiPost({
-          action: 'applyHost',
-          name,
-          community,
-          keyword,
-          password
-        });
-        if (!res || !res.ok) {
-          showToast(`❌ ${(res && res.error) || '申請失敗，請稍後再試'}`);
-          return;
-        }
-        e.target.reset();
-        closeHostApplyModal();
-        showToast('✅ 已送出團長申請！待管理員審核通過後即可登入');
-      } catch (err) {
-        showToast('⚠️ 連線失敗，請稍後再試');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '送出申請';
-      }
-    });
-
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const accountInput = document.getElementById('adminAccountInput').value.trim();
       const input = document.getElementById('adminPasswordInput').value.trim();
       const submitBtn = document.getElementById('adminLoginSubmitBtn');
       const errEl = document.getElementById('adminLoginError');
@@ -1508,7 +1409,7 @@
       submitBtn.textContent = '驗證中...';
 
       try {
-        const res = await apiPost({ action: 'login', password: input });
+        const res = await apiPost({ action: 'login', account: accountInput, password: input });
         if (res && res.ok && res.admin) {
           isAdmin = true;
           currentAdmin = { ...res.admin, password: input };
@@ -1520,7 +1421,7 @@
           renderWorkspace();
           showToast(`🔓 歡迎 ${currentAdmin.name}（${currentAdmin.role === 'SUPER_ADMIN' ? '總召' : '團主'}）`);
         } else {
-          errEl.textContent = (res && res.error) ? res.error : '密碼錯誤，請再試一次';
+          errEl.textContent = (res && res.error) ? res.error : '帳號或密碼錯誤，請再試一次';
           errEl.classList.remove('hidden');
         }
       } catch (err) {
@@ -1532,31 +1433,40 @@
       }
     });
 
+    // Add Session Modal
+    document.getElementById('openAddSessionBtn').addEventListener('click', () => {
+      const m = document.getElementById('addSessionModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('closeAddSessionModal').addEventListener('click', closeAddSessionModal);
+    document.getElementById('cancelAddSessionBtn').addEventListener('click', closeAddSessionModal);
+    document.getElementById('newSessionLocationPreset').addEventListener('change', (e) => {
+      document.getElementById('newSessionLocationCustom').classList.toggle('hidden', e.target.value !== '__custom__');
+    });
     document.getElementById('addSessionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isAdmin || !currentAdmin) return;
+      if (!currentAdmin) return;
       const dateISO = document.getElementById('newSessionDate').value;
-      const time = document.getElementById('newSessionTime').value.trim() || '20:00 - 22:00';
-      const maxCapacity = Math.max(1, parseInt(document.getElementById('newSessionCap').value, 10) || DEFAULT_MAX_CONFIRMED);
-      const feeVal = parseInt(document.getElementById('newSessionFee').value, 10);
-      const fee = isNaN(feeVal) ? 60 : Math.max(0, feeVal);
-      const locPreset = document.getElementById('newSessionLocationPreset').value;
-      const location = locPreset === '__custom__'
-        ? document.getElementById('newSessionLocationCustom').value.trim()
-        : locPreset;
-      const rawNote = document.getElementById('newSessionNote').value.trim();
-      const note = [location, rawNote].filter(Boolean).join('｜');
+      const time = document.getElementById('newSessionTime').value.trim();
+      const maxCapacity = Number(document.getElementById('newSessionCap').value) || 32;
+      const fee = Number(document.getElementById('newSessionFee').value) || 0;
+      const status = document.getElementById('newSessionStatus').value;
+      const preset = document.getElementById('newSessionLocationPreset').value;
+      const customLoc = document.getElementById('newSessionLocationCustom').value.trim();
+      const location = preset === '__custom__' ? customLoc : preset;
+      const noteRaw = document.getElementById('newSessionNote').value.trim();
+      const note = [location, noteRaw].filter(Boolean).join(' · ');
       const lineName = document.getElementById('newSessionLineName').value.trim();
       const lineUrl = document.getElementById('newSessionLineUrl').value.trim();
-      const status = document.getElementById('newSessionStatus').value;
-      if (!dateISO) return;
-
       const btn = document.getElementById('confirmAddSessionBtn');
       btn.disabled = true;
-      btn.textContent = '建立中...';
+      btn.textContent = '新增中...';
+
       try {
         const res = await apiPost({
           action: 'addSession',
+          adminName: currentAdmin.name,
           password: currentAdmin.password,
           dateISO,
           time,
@@ -1568,145 +1478,137 @@
           hostName: currentAdmin.name,
           status
         });
-        if (!res || !res.ok) {
-          showToast(`❌ 新增失敗：${(res && res.error) || '權限不足'}`);
-          return;
+        if (res && res.ok) {
+          closeAddSessionModal();
+          e.target.reset();
+          await syncFromCloud(false);
+          showToast(`✅ 已新增場次：${dateISO}`);
+        } else {
+          showToast((res && res.error) ? res.error : '新增場次失敗');
         }
-        selectedSessionId = res.id;
-        closeAddSessionModal();
-        showToast(`✅ 已新增場次：${dateISO}（$${fee}/人，團主：${res.hostName}）`);
-        await syncFromCloud(false);
       } catch (err) {
-        showToast('⚠️ 連線失敗，請稍後再試');
+        showToast('連線失敗，請稍後再試');
       } finally {
         btn.disabled = false;
-        btn.textContent = i18n[currentLang].confirmAdd;
+        btn.textContent = '新增場次';
       }
     });
 
+    // Delete Session Modal
     document.getElementById('deleteSessionNoBtn').addEventListener('click', () => {
       pendingDeleteSession = null;
-      const modal = document.getElementById('deleteSessionModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('deleteSessionModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     });
-
     document.getElementById('deleteSessionYesBtn').addEventListener('click', async () => {
       if (!pendingDeleteSession || !currentAdmin) return;
-      const { id, label } = pendingDeleteSession;
+      const id = pendingDeleteSession.id;
+      const label = pendingDeleteSession.mmdd;
       const btn = document.getElementById('deleteSessionYesBtn');
       btn.disabled = true;
       try {
         const res = await apiPost({
           action: 'deleteSession',
+          adminName: currentAdmin.name,
           password: currentAdmin.password,
           sessionId: id
         });
-        if (!res || !res.ok) {
-          showToast(`❌ ${(res && res.error) || '刪除失敗'}`);
-          return;
+        if (res && res.ok) {
+          pendingDeleteSession = null;
+          const m = document.getElementById('deleteSessionModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+          if (selectedSessionId === id) selectedSessionId = null;
+          await syncFromCloud(false);
+          showToast(`🗑️ 已刪除場次：${label}`);
+        } else {
+          showToast((res && res.error) ? res.error : '刪除失敗');
         }
-        pendingDeleteSession = null;
-        const modal = document.getElementById('deleteSessionModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        showToast(i18n[currentLang].toastSessionDeleted(label));
-        await syncFromCloud(false);
       } catch (err) {
-        showToast('⚠️ 連線失敗，請稍後再試');
+        showToast('連線失敗，請稍後再試');
       } finally {
         btn.disabled = false;
       }
     });
 
+    // Registration Form Submit
     document.getElementById('regForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!selectedSessionId) return;
-
+      const session = sessions.find(s => s.id === selectedSessionId);
+      if (!session) return;
       const name = document.getElementById('inputName').value.trim();
+      const visited = (document.querySelector('input[name="visited"]:checked') || {}).value;
+      const skill = (document.querySelector('input[name="skill"]:checked') || {}).value;
+      const paddle = (document.querySelector('input[name="paddle"]:checked') || {}).value;
       const cancelCode = document.getElementById('inputCancelCode').value.trim();
-      const visitedInput = document.querySelector('input[name="visited"]:checked');
-      const skillInput = document.querySelector('input[name="skill"]:checked');
-      const paddleInput = document.querySelector('input[name="paddle"]:checked');
-      if (!name || !visitedInput || !skillInput || !paddleInput) return;
-
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = '送出報名中...';
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '送出報名中...';
       try {
         const res = await apiPost({
           action: 'register',
-          sessionId: selectedSessionId,
+          sessionId: session.id,
           name,
-          visited: visitedInput.value,
-          skill: skillInput.value,
-          paddle: paddleInput.value,
+          visited,
+          skill,
+          paddle,
           isFixed: false,
           cancelCode
         });
-        if (!res || !res.ok) {
-          showToast(`❌ 報名失敗：${(res && res.error) || '請稍後再試'}`);
-          return;
-        }
-        e.target.reset();
-        await syncFromCloud(false);
-        const session = sessions.find(s => s.id === selectedSessionId);
-        const cap = getSessionCap(session);
-        const count = (rosterData[selectedSessionId] || []).length;
-        const t = i18n[currentLang];
-        if (count <= cap) {
-          activeTab = 'confirmed';
-          showToast(t.toastConfirmed(name));
+        if (res && res.ok) {
+          e.target.reset();
+          await syncFromCloud(false);
+          const list = rosterData[session.id] || [];
+          const cap = getSessionCap(session);
+          const pos = list.findIndex(x => String(x.id) === String(res.id));
+          if (pos >= cap) {
+            showToast(`⏳ ${name} 已排入備取第 ${pos - cap + 1} 位`);
+          } else {
+            showToast(`🎉 ${name} 報名成功！（已排入正取）`);
+          }
         } else {
-          activeTab = 'waitlist';
-          showToast(t.toastWaitlist(name, count - cap));
+          showToast((res && res.error) ? res.error : '報名失敗，請稍後再試');
         }
-        renderWorkspace();
       } catch (err) {
-        showToast('⚠️ 連線失敗，請確認網路後再試');
+        showToast('連線失敗，請稍後再試');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = currentLang === 'zh' ? '立即報名' : 'Register Now';
+        btn.disabled = false;
+        btn.textContent = '立即報名';
       }
     });
 
+    // Cancel Registration Modal
     document.getElementById('cancelNoBtn').addEventListener('click', () => {
       pendingCancel = null;
-      const modal = document.getElementById('cancelModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('cancelModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     });
-
     document.getElementById('cancelYesBtn').addEventListener('click', async () => {
       if (!pendingCancel) return;
       const { sessionId, regId, name, isAdminCancel } = pendingCancel;
-      const btn = document.getElementById('cancelYesBtn');
       const codeInput = document.getElementById('cancelModalCodeInput').value.trim();
-
-      if (!isAdminCancel && !codeInput) {
-        showToast('⚠️ 請輸入取消密碼');
-        return;
-      }
-
+      const btn = document.getElementById('cancelYesBtn');
       btn.disabled = true;
       try {
         const payload = isAdminCancel
-          ? { action: 'cancelRegistration', password: currentAdmin.password, sessionId, regId }
+          ? { action: 'cancelRegistration', adminName: currentAdmin.name, password: currentAdmin.password, sessionId, regId }
           : { action: 'selfCancelRegistration', sessionId, regId, cancelCode: codeInput };
 
         const res = await apiPost(payload);
-        if (!res || !res.ok) {
-          showToast(`❌ ${(res && res.error) || '取消失敗'}`);
-          return;
+        if (res && res.ok) {
+          pendingCancel = null;
+          const m = document.getElementById('cancelModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+          await syncFromCloud(false);
+          showToast(`已取消 ${name} 的報名`);
+        } else {
+          showToast((res && res.error) ? res.error : '取消失敗');
         }
-        pendingCancel = null;
-        const modal = document.getElementById('cancelModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        showToast(i18n[currentLang].toastCancelled(name));
-        await syncFromCloud(false);
       } catch (err) {
-        showToast('⚠️ 連線失敗，請稍後再試');
+        showToast('連線失敗，請稍後再試');
       } finally {
         btn.disabled = false;
       }
