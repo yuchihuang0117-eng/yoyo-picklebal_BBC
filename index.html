@@ -128,39 +128,44 @@
 
     <!-- 2. Quick Info Badges -->
     <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5" aria-label="Activity Fees and Info">
-      <div class="glass-card rounded-2xl p-4 shadow-sm border border-teal-100 flex items-center gap-3.5">
+      <!-- Fee Card (hidden until a session is selected) -->
+      <div id="feeBadgeCard" class="hidden glass-card rounded-2xl p-4 shadow-sm border border-teal-100 flex items-center gap-3.5">
         <span class="text-2xl shrink-0">🎽</span>
         <div>
           <p id="badgeFeeTitle" class="text-sm font-bold text-slate-800">費用：1人 $60元</p>
           <p id="badgeFeeNote" class="text-xs text-slate-500">含場地與用球</p>
         </div>
       </div>
-      <div class="glass-card rounded-2xl p-4 shadow-sm border border-amber-200 bg-amber-50/60 flex items-start gap-3.5">
+
+      <!-- Paddle Card (always visible, spans 2 cols when fee card is hidden) -->
+      <div id="paddleBadgeCard" class="glass-card rounded-2xl p-4 shadow-sm border border-amber-200 bg-amber-50/60 flex items-start gap-3.5 sm:col-span-2">
         <span class="text-2xl shrink-0 mt-0.5">🏓</span>
         <div>
           <p id="badgePaddleTitle" class="text-sm font-bold text-slate-800">球拍借用</p>
           <p id="badgePaddleNote" class="text-xs text-slate-600 leading-relaxed">建議自己準備或跟球友借，球場可租借但需要押金</p>
         </div>
       </div>
-      <div class="glass-card rounded-2xl p-4 shadow-sm border border-emerald-100 flex items-center gap-3.5 sm:col-span-2">
+
+      <!-- Court & Capacity Card (hidden until a session is selected) -->
+      <div id="courtBadgeCard" class="hidden glass-card rounded-2xl p-4 shadow-sm border border-emerald-100 flex items-center gap-3.5 sm:col-span-2">
         <span class="text-2xl shrink-0">🏟️</span>
         <div>
-          <p id="badgeCourtTitle" class="text-sm font-bold text-slate-800">場地與人數：4塊場地（其中1塊為慢速區）｜上限 32 人</p>
+          <p id="badgeCourtTitle" class="text-sm font-bold text-slate-800">場地與人數上限</p>
           <p id="badgeCourtNote" class="text-xs text-slate-500">慢速區適合新手與喜歡溫和來回的球友，輕鬆享受跨世代同樂！</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Schedule Rules & Announcement Banner -->
-    <section class="glass-card rounded-2xl shadow-sm border border-emerald-200 p-4 sm:p-5 mb-5">
+    <!-- 3. Schedule Rules & Announcement Banner (hidden until a session is selected) -->
+    <section id="scheduleRulesCard" class="hidden glass-card rounded-2xl shadow-sm border border-emerald-200 p-4 sm:p-5 mb-5">
       <div class="space-y-2 text-sm text-slate-700 leading-relaxed">
         <p class="flex items-start gap-2">
           <span class="shrink-0">📅</span>
-          <span id="ruleTime"><strong class="text-teal-800">活動時間：</strong>每週一 20:00 - 22:00</span>
+          <span id="ruleTime"><strong class="text-teal-800">活動時間：</strong>—</span>
         </p>
         <p class="flex items-start gap-2">
           <span class="shrink-0">⏰</span>
-          <span id="ruleOpen"><strong class="text-teal-800">報名規則：</strong>每場正取上限 32 人；若額滿將自動排入備取。</span>
+          <span id="ruleOpen"><strong class="text-teal-800">報名規則：</strong>—</span>
         </p>
       </div>
     </section>
@@ -192,9 +197,9 @@
         <h2 id="selectDateTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
           <span>🗓️</span> 請選擇要報名的日子
         </h2>
-        <div class="flex items-center gap-2">
-          <span id="capHint" class="text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">
-            每場正取上限 32 人
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="capHint" class="hidden text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+            本場正取上限 32 人
           </span>
           <button
             id="openFixedListBtn"
@@ -215,16 +220,19 @@
 
       <div id="sessionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Dynamically rendered session cards -->
+        <div class="sm:col-span-2 text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">
+          雲端場次載入中...
+        </div>
       </div>
     </section>
 
-    <!-- 6. Interactive Registration Form & Live Roster -->
-    <section id="workspaceSection" class="space-y-6 animate-fade-in">
+    <!-- 6. Interactive Registration Form & Live Roster (hidden until a session is selected) -->
+    <section id="workspaceSection" class="hidden space-y-6 animate-fade-in">
       <!-- Selected Session Banner -->
       <div class="rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-2">
         <div>
           <p id="selectedLabel" class="text-xs text-teal-100 font-medium">目前選擇場次</p>
-          <h3 id="selectedSessionText" class="text-xl font-black tracking-tight mt-0.5">載入中...</h3>
+          <h3 id="selectedSessionText" class="text-xl font-black tracking-tight mt-0.5">—</h3>
         </div>
         <div id="selectedSessionBadge" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">
           報名中
@@ -252,7 +260,7 @@
             />
           </div>
 
-          <!-- Have you played at the Blessing Church venue before? -->
+          <!-- Have you played at the venue before? -->
           <div>
             <span class="block text-sm font-bold text-slate-700 mb-2">
               <span id="labelVisited">是否來過福氣教會場地打球</span> <span class="text-rose-500">*</span>
@@ -349,22 +357,22 @@
 
         <!-- Expandable Roster Panel (HIDDEN by default) -->
         <div id="rosterCollapsiblePanel" class="hidden mt-5 pt-5 border-t border-slate-200/80">
-          <!-- Admin quick action -->
+          <!-- Admin quick action: Group selector + apply fixed roster -->
           <div id="adminRosterBar" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
-            <span id="adminRosterHint" class="text-xs font-bold text-amber-900">🔑 管理員模式：可選擇固定群組帶入本場</span>
-            <div class="flex items-center gap-2">
+            <span id="adminRosterHint" class="text-xs font-bold text-amber-900">🔑 管理員模式：可取消報名，或選擇固定群組帶入</span>
+            <div class="flex flex-wrap items-center gap-2">
               <select
                 id="applyFixedGroupSelect"
-                class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
               >
-                <option value="">選擇群組...</option>
+                <option value="">選擇群組</option>
               </select>
               <button
                 type="button"
                 id="applyFixedToSessionBtn"
-                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition shrink-0"
+                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition"
               >
-                帶入群組
+                帶入固定名單
               </button>
             </div>
           </div>
@@ -402,7 +410,7 @@
 
   <!-- Add New Session Modal -->
   <div id="addSessionModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 id="addModalTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
           <span>🗓️</span> 新增場次日期
@@ -411,47 +419,42 @@
       </div>
       <form id="addSessionForm" class="space-y-4">
         <div>
-          <label for="newSessionDate" id="labelNewDate" class="block text-sm font-bold text-slate-700 mb-1">日期 *</label>
+          <label for="newSessionDate" class="block text-sm font-bold text-slate-700 mb-1">日期 *</label>
           <input type="date" id="newSessionDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="newSessionTime" id="labelNewTime" class="block text-sm font-bold text-slate-700 mb-1">時間 *</label>
-            <input type="text" id="newSessionTime" value="20:00 - 22:00" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-1">
+            <label for="newSessionCap" class="block text-xs font-bold text-slate-700 mb-1">人數上限 *</label>
+            <input type="number" id="newSessionCap" value="32" min="1" max="200" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-          <div>
-            <label for="newSessionCap" id="labelNewCap" class="block text-sm font-bold text-slate-700 mb-1">人數上限 *</label>
-            <input type="number" id="newSessionCap" value="32" min="1" max="200" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="col-span-1">
+            <label for="newSessionFee" class="block text-xs font-bold text-slate-700 mb-1">每人收費(元)</label>
+            <input type="number" id="newSessionFee" value="60" min="0" max="5000" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div class="col-span-1">
+            <label for="newSessionStatus" class="block text-xs font-bold text-slate-700 mb-1">狀態</label>
+            <select id="newSessionStatus" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="open">開放報名</option>
+              <option value="closed">已結束</option>
+            </select>
           </div>
         </div>
         <div>
-          <label for="newSessionFee" id="labelNewFee" class="block text-sm font-bold text-slate-700 mb-1">每人收費 (元) *</label>
-          <input type="number" id="newSessionFee" value="60" min="0" max="5000" required placeholder="例如：60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label for="newSessionTime" class="block text-sm font-bold text-slate-700 mb-1">時間 *</label>
+          <input type="text" id="newSessionTime" value="20:00 - 22:00" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
-          <label for="newSessionLocationSelect" class="block text-sm font-bold text-slate-700 mb-1">地點 *</label>
-          <select id="newSessionLocationSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="福氣教會 高鐵路1088號">福氣教會 高鐵路1088號</option>
+          <label for="newSessionLocationPreset" class="block text-sm font-bold text-slate-700 mb-1">地點 *</label>
+          <select id="newSessionLocationPreset" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 mb-2">
             <option value="CLIKE 807高雄市三民區通化街111號">CLIKE 807高雄市三民區通化街111號</option>
-            <option value="custom">其他地點（自行輸入）</option>
+            <option value="福氣教會 高鐵路1088號">福氣教會 高鐵路1088號</option>
+            <option value="__custom__">其他（自行輸入）</option>
           </select>
-          <input
-            type="text"
-            id="newSessionLocationCustom"
-            placeholder="請輸入自訂地點與地址"
-            class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-          />
+          <input type="text" id="newSessionLocationCustom" placeholder="請輸入場地名稱與地址" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
         <div>
-          <label for="newSessionNote" id="labelNewNote" class="block text-sm font-bold text-slate-700 mb-1">備註（選填）</label>
+          <label for="newSessionNote" class="block text-sm font-bold text-slate-700 mb-1">備註（選填）</label>
           <input type="text" id="newSessionNote" placeholder="例如：4塊場地，含1塊慢速區" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label for="newSessionStatus" id="labelNewStatus" class="block text-sm font-bold text-slate-700 mb-1">狀態</label>
-          <select id="newSessionStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="open">開放報名</option>
-            <option value="closed">已結束</option>
-          </select>
         </div>
         <div class="grid grid-cols-2 gap-3 pt-2">
           <button type="button" id="cancelAddSessionBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
@@ -465,7 +468,7 @@
   <div id="deleteSessionModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
       <div class="w-14 h-14 rounded-full bg-rose-100 text-2xl flex items-center justify-center mx-auto mb-3">🗑️</div>
-      <h3 id="deleteSessionTitle" class="text-lg font-extrabold text-slate-900 mb-2">確定要刪除此場次嗎？</h3>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">確定要刪除此場次嗎？</h3>
       <p id="deleteSessionDesc" class="text-sm text-slate-600 mb-5"></p>
       <div class="grid grid-cols-2 gap-3">
         <button type="button" id="deleteSessionNoBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
@@ -474,27 +477,15 @@
     </div>
   </div>
 
-  <!-- Cancel Confirmation Modal -->
+  <!-- Cancel Registration Confirmation Modal -->
   <div id="cancelModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
       <div class="w-14 h-14 rounded-full bg-rose-100 text-2xl flex items-center justify-center mx-auto mb-3">⚠️</div>
-      <h3 id="cancelModalTitle" class="text-lg font-extrabold text-slate-900 mb-2">確定要取消報名嗎？</h3>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">確定要取消報名嗎？</h3>
       <p id="cancelModalDesc" class="text-sm text-slate-600 mb-5"></p>
       <div class="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          id="cancelNoBtn"
-          class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
-        >
-          再想想
-        </button>
-        <button
-          type="button"
-          id="cancelYesBtn"
-          class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition"
-        >
-          確定取消
-        </button>
+        <button type="button" id="cancelNoBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">再想想</button>
+        <button type="button" id="cancelYesBtn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">確定取消</button>
       </div>
     </div>
   </div>
@@ -509,8 +500,8 @@
   <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
       <div class="w-12 h-12 rounded-full bg-teal-100 text-xl flex items-center justify-center mx-auto mb-3">🔐</div>
-      <h3 id="adminModalTitle" class="text-lg font-extrabold text-teal-900 text-center mb-1">管理員驗證</h3>
-      <p id="adminModalDesc" class="text-xs text-slate-500 text-center mb-4">輸入您在 Google 試算表 Admins 分頁設定的密碼，即可解鎖管理權限</p>
+      <h3 class="text-lg font-extrabold text-teal-900 text-center mb-1">管理員驗證</h3>
+      <p class="text-xs text-slate-500 text-center mb-4">輸入您在 Google 試算表 Admins 分頁設定的密碼，即可解鎖管理權限</p>
       <form id="adminLoginForm" class="space-y-3">
         <input
           type="password"
@@ -530,58 +521,44 @@
 
   <!-- Fixed Roster Management Modal -->
   <div id="fixedListModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
-        <h3 id="fixedModalTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
-          <span>⭐</span> 管理我的固定名單群組
+        <h3 class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+          <span>⭐</span> 管理固定名單群組
         </h3>
         <button type="button" id="closeFixedListModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
       </div>
-      <p id="fixedModalDesc" class="text-xs text-slate-500 mb-3 leading-relaxed">
-        團長可自行建立不同群組（如：週一團、練球團、週五團），帶入時可自由選擇群組。
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+        各團主可建立自己的固定名單群組（如：週一團、練球團、週五團），開團時即可下拉選擇帶入。
       </p>
 
-      <!-- 新增固定成員表單 -->
-      <form id="addFixedMemberForm" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 mb-4 space-y-2.5">
+      <!-- Add Fixed Member Form -->
+      <form id="addFixedMemberForm" class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 mb-4 space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-          <input
-            type="text"
-            id="fixedGroupNameInput"
-            list="fixedGroupSuggestions"
-            required
-            placeholder="群組名稱（如：週一團）"
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"
-          />
-          <datalist id="fixedGroupSuggestions"></datalist>
-          <input
-            type="text"
-            id="fixedMemberNameInput"
-            required
-            placeholder="社群裡的名稱 *"
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"
-          />
+          <input type="text" id="fixedGroupInput" required placeholder="群組（例：週一團）" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input type="text" id="fixedNameInput" required placeholder="成員名稱（必填）" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <select id="fixedMemberVisitedInput" class="px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <select id="fixedVisitedInput" class="px-2 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none">
             <option value="yes">來過</option>
-            <option value="first">第一次來</option>
+            <option value="first">第一次</option>
           </select>
-          <select id="fixedMemberSkillInput" class="px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <option value="never">1.沒打過</option>
-            <option value="slow" selected>2.慢速來回</option>
-            <option value="fast">3.快速來回</option>
+          <select id="fixedSkillInput" class="px-2 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none">
+            <option value="never">1. 沒打過</option>
+            <option value="slow" selected>2. 慢速來回</option>
+            <option value="fast">3. 快速來回</option>
           </select>
-          <select id="fixedMemberPaddleInput" class="px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <select id="fixedPaddleInput" class="px-2 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none">
             <option value="own_or_borrow">自備/借拍</option>
             <option value="rent">租借球拍</option>
           </select>
         </div>
         <button type="submit" id="addFixedMemberBtn" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
-          + 新增至固定群組
+          + 新增固定成員
         </button>
       </form>
 
-      <div id="fixedMembersContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      <div id="fixedMembersContainer" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
@@ -642,6 +619,19 @@
       return String(session.hostName || '') === String(currentAdmin.name || '');
     }
 
+    function getMyFixedRoster() {
+      if (!isAdmin || !currentAdmin) return [];
+      if (currentAdmin.role === 'SUPER_ADMIN') return fixedRoster;
+      return fixedRoster.filter(m => !m.owner || String(m.owner) === String(currentAdmin.name));
+    }
+
+    function getMyFixedGroups() {
+      const list = getMyFixedRoster();
+      const set = new Set();
+      list.forEach(m => set.add(String(m.groupName || '預設群組').trim() || '預設群組'));
+      return Array.from(set);
+    }
+
     async function apiGet() {
       const res = await fetch(`${API_URL}?t=${Date.now()}`, { method: 'GET' });
       return await res.json();
@@ -656,17 +646,19 @@
       return await res.json();
     }
 
-    // 修正 Google 試算表 UTC 時區偏移（例如 2026-12-27T16:00:00.000Z -> 2026-12-28）
     function normalizeDateISO(raw) {
-      const str = String(raw || '').trim();
-      if (!str) return '';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-      const d = new Date(str);
-      if (isNaN(d.getTime())) return str.slice(0, 10);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      // 處理 Google 試算表轉成 UTC 時間字串（例：2026-12-27T16:00:00.000Z）
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return s.slice(0, 10);
     }
 
     async function syncFromCloud(showMsg = false) {
@@ -703,8 +695,7 @@
         }
 
         if (!selectedSessionId || !sessions.some(s => s.id === selectedSessionId)) {
-          const firstActive = sessions.find(s => !s.isPast) || sessions[0];
-          selectedSessionId = firstActive ? firstActive.id : null;
+          selectedSessionId = null;
         }
 
         renderSessions();
@@ -787,89 +778,66 @@
       modal.classList.remove('flex');
     }
 
-    function getVisibleFixedRoster() {
-      if (!isAdmin || !currentAdmin) return [];
-      if (currentAdmin.role === 'SUPER_ADMIN') return fixedRoster;
-      return fixedRoster.filter(m => !m.owner || String(m.owner) === String(currentAdmin.name));
-    }
-
-    function getVisibleFixedGroups() {
-      const list = getVisibleFixedRoster();
-      const set = new Set();
-      list.forEach(m => set.add(String(m.groupName || '預設群組').trim()));
-      return Array.from(set);
-    }
-
-    function renderFixedGroupDropdown() {
+    function updateFixedGroupDropdown() {
       const sel = document.getElementById('applyFixedGroupSelect');
       if (!sel) return;
-      const groups = getVisibleFixedGroups();
-      const prev = sel.value;
+      const groups = getMyFixedGroups();
       if (groups.length === 0) {
-        sel.innerHTML = '<option value="">尚無群組</option>';
-        return;
+        sel.innerHTML = '<option value="">尚無固定群組</option>';
+      } else {
+        sel.innerHTML = groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
       }
-      sel.innerHTML = groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-      if (groups.includes(prev)) sel.value = prev;
     }
 
     function renderFixedModalList() {
       const container = document.getElementById('fixedMembersContainer');
-      const datalist = document.getElementById('fixedGroupSuggestions');
-      const groups = getVisibleFixedGroups();
-      if (datalist) {
-        datalist.innerHTML = groups.map(g => `<option value="${escapeHtml(g)}"></option>`).join('');
-      }
-      const list = getVisibleFixedRoster();
-      if (list.length === 0) {
+      const list = getMyFixedRoster();
+      if (!list || list.length === 0) {
         container.innerHTML = '<div class="text-center py-4 text-xs text-slate-400">目前尚無固定名單，請使用上方表單新增。</div>';
         return;
       }
-
-      const byGroup = {};
+      const grouped = {};
       list.forEach(m => {
-        const g = String(m.groupName || '預設群組').trim();
-        if (!byGroup[g]) byGroup[g] = [];
-        byGroup[g].push(m);
+        const g = String(m.groupName || '預設群組').trim() || '預設群組';
+        if (!grouped[g]) grouped[g] = [];
+        grouped[g].push(m);
       });
+      container.innerHTML = Object.keys(grouped).map(g => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3">
+          <div class="text-xs font-extrabold text-teal-800 mb-2">📌 ${escapeHtml(g)} (${grouped[g].length} 人)</div>
+          <div class="space-y-1.5">
+            ${grouped[g].map(m => `
+              <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs">
+                <div class="min-w-0">
+                  <span class="font-bold text-slate-800">${escapeHtml(m.name)}</span>
+                  <span class="text-slate-400 ml-1.5">${escapeHtml(formatSkillLabel(m.skill))}</span>
+                </div>
+                <button type="button" data-fixed-id="${escapeHtml(m.id)}" class="delete-fixed-btn text-rose-500 hover:text-rose-700 font-bold px-1.5 py-0.5">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
 
-      container.innerHTML = '';
-      Object.keys(byGroup).forEach(groupName => {
-        const section = document.createElement('div');
-        section.className = 'mb-3';
-        section.innerHTML = `<p class="text-xs font-extrabold text-amber-800 bg-amber-100/80 px-2.5 py-1 rounded-lg mb-1.5">📁 ${escapeHtml(groupName)}（${byGroup[groupName].length} 人）</p>`;
-        byGroup[groupName].forEach(m => {
-          const row = document.createElement('div');
-          row.className = 'flex items-center justify-between px-3 py-2 mb-1 rounded-xl bg-slate-50 border border-slate-200 text-xs';
-          row.innerHTML = `
-            <div class="min-w-0">
-              <span class="font-bold text-slate-800">${escapeHtml(m.name)}</span>
-              <span class="ml-1.5 text-slate-500">${escapeHtml(formatSkillLabel(m.skill))}</span>
-              ${m.owner ? `<span class="ml-1 text-[10px] text-slate-400">(${escapeHtml(m.owner)})</span>` : ''}
-            </div>
-            <button type="button" class="del-fixed-btn shrink-0 text-rose-500 hover:text-rose-700 font-bold px-2 py-0.5 rounded hover:bg-rose-50 transition">刪除</button>
-          `;
-          row.querySelector('.del-fixed-btn').addEventListener('click', async () => {
-            try {
-              const res = await apiPost({
-                action: 'deleteFixedMember',
-                password: currentAdmin.password,
-                fixedId: m.id
-              });
-              if (!res || !res.ok) {
-                showToast(`❌ ${(res && res.error) || '刪除失敗'}`);
-                return;
-              }
-              showToast(`🗑️ 已刪除「${m.name}」`);
-              await syncFromCloud(false);
-              renderFixedModalList();
-            } catch (err) {
-              showToast('⚠️ 連線失敗，請稍後再試');
+      container.querySelectorAll('.delete-fixed-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const fixedId = btn.getAttribute('data-fixed-id');
+          if (!fixedId || !currentAdmin) return;
+          btn.disabled = true;
+          try {
+            const res = await apiPost({ action: 'deleteFixedMember', password: currentAdmin.password, fixedId });
+            if (!res || !res.ok) {
+              showToast(`❌ ${(res && res.error) || '刪除失敗'}`);
+              return;
             }
-          });
-          section.appendChild(row);
+            showToast('🗑️ 已刪除固定成員');
+            await syncFromCloud(false);
+            renderFixedModalList();
+            updateFixedGroupDropdown();
+          } catch (err) {
+            showToast('⚠️ 連線失敗，請稍後再試');
+          }
         });
-        container.appendChild(section);
       });
     }
 
@@ -887,9 +855,8 @@
       document.getElementById('openFixedListBtn').classList.toggle('hidden', !isAdmin);
       document.getElementById('openAddSessionBtn').classList.toggle('hidden', !isAdmin);
       const currentSession = sessions.find(s => s.id === selectedSessionId);
-      const showBar = canManageSession(currentSession);
-      document.getElementById('adminRosterBar').classList.toggle('hidden', !showBar);
-      if (showBar) renderFixedGroupDropdown();
+      document.getElementById('adminRosterBar').classList.toggle('hidden', !canManageSession(currentSession));
+      updateFixedGroupDropdown();
     }
 
     function renderSessions() {
@@ -993,17 +960,54 @@
 
     function renderWorkspace() {
       const workspace = document.getElementById('workspaceSection');
+      const feeCard = document.getElementById('feeBadgeCard');
+      const paddleCard = document.getElementById('paddleBadgeCard');
+      const courtCard = document.getElementById('courtBadgeCard');
+      const rulesCard = document.getElementById('scheduleRulesCard');
+      const capHint = document.getElementById('capHint');
       const session = sessions.find(s => s.id === selectedSessionId);
+
       if (!session) {
         workspace.classList.add('hidden');
+        if (feeCard) feeCard.classList.add('hidden');
+        if (courtCard) courtCard.classList.add('hidden');
+        if (rulesCard) rulesCard.classList.add('hidden');
+        if (capHint) capHint.classList.add('hidden');
+        if (paddleCard) paddleCard.classList.add('sm:col-span-2');
         return;
       }
+
       workspace.classList.remove('hidden');
 
       const dayLabel = getWeekdayLabel(session.dayOfWeek);
+      const cap = getSessionCap(session);
+      const fee = session.fee !== undefined && session.fee !== '' ? session.fee : 60;
+
+      // 依點選的場次動態顯示費用、場地/人數上限與活動時間規則
+      if (capHint) {
+        capHint.classList.remove('hidden');
+        capHint.textContent = `本場正取上限 ${cap} 人`;
+      }
+      if (feeCard) {
+        feeCard.classList.remove('hidden');
+        document.getElementById('badgeFeeTitle').textContent = `費用：1人 $${fee}元`;
+      }
+      if (paddleCard) {
+        paddleCard.classList.remove('sm:col-span-2');
+      }
+      if (courtCard) {
+        courtCard.classList.remove('hidden');
+        document.getElementById('badgeCourtTitle').textContent = `本場人數上限：${cap} 人｜團主：${session.hostName || '總召'}`;
+        document.getElementById('badgeCourtNote').textContent = session.note || '歡迎新手與球友一起輕鬆享受跨世代匹克同樂！';
+      }
+      if (rulesCard) {
+        rulesCard.classList.remove('hidden');
+        document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${escapeHtml(dayLabel)} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
+        document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。`;
+      }
+
       document.getElementById('selectedSessionText').textContent = `${dayLabel} ${session.mmdd} ${session.time}`;
       const list = rosterData[session.id] || [];
-      const cap = getSessionCap(session);
       const confirmed = list.slice(0, cap);
       const waitlist = list.slice(cap);
       const isFull = list.length >= cap;
@@ -1139,9 +1143,15 @@
       renderWorkspace();
     });
 
-    document.getElementById('newSessionLocationSelect').addEventListener('change', (e) => {
-      const customInput = document.getElementById('newSessionLocationCustom');
-      customInput.classList.toggle('hidden', e.target.value !== 'custom');
+    document.getElementById('newSessionLocationPreset').addEventListener('change', (e) => {
+      const customEl = document.getElementById('newSessionLocationCustom');
+      if (e.target.value === '__custom__') {
+        customEl.classList.remove('hidden');
+        customEl.required = true;
+      } else {
+        customEl.classList.add('hidden');
+        customEl.required = false;
+      }
     });
 
     document.getElementById('openAddSessionBtn').addEventListener('click', () => {
@@ -1169,11 +1179,11 @@
     document.getElementById('addFixedMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isAdmin || !currentAdmin) return;
-      const groupName = document.getElementById('fixedGroupNameInput').value.trim();
-      const name = document.getElementById('fixedMemberNameInput').value.trim();
-      const visited = document.getElementById('fixedMemberVisitedInput').value;
-      const skill = document.getElementById('fixedMemberSkillInput').value;
-      const paddle = document.getElementById('fixedMemberPaddleInput').value;
+      const groupName = document.getElementById('fixedGroupInput').value.trim();
+      const name = document.getElementById('fixedNameInput').value.trim();
+      const visited = document.getElementById('fixedVisitedInput').value;
+      const skill = document.getElementById('fixedSkillInput').value;
+      const paddle = document.getElementById('fixedPaddleInput').value;
       if (!groupName || !name) return;
 
       const btn = document.getElementById('addFixedMemberBtn');
@@ -1190,69 +1200,66 @@
           paddle
         });
         if (!res || !res.ok) {
-          showToast(`❌ 新增失敗：${(res && res.error) || '權限不足'}`);
+          showToast(`❌ ${(res && res.error) || '新增失敗'}`);
           return;
         }
-        document.getElementById('fixedMemberNameInput').value = '';
-        showToast(`✅ 已將「${name}」加入群組「${groupName}」`);
+        document.getElementById('fixedNameInput').value = '';
+        showToast(`✅ 已新增「${name}」至 ${groupName}`);
         await syncFromCloud(false);
         renderFixedModalList();
+        updateFixedGroupDropdown();
       } catch (err) {
         showToast('⚠️ 連線失敗，請稍後再試');
       } finally {
         btn.disabled = false;
-        btn.textContent = '+ 新增至固定群組';
+        btn.textContent = '+ 新增固定成員';
       }
     });
 
     document.getElementById('applyFixedToSessionBtn').addEventListener('click', async () => {
-      if (!selectedSessionId || !isAdmin || !currentAdmin) return;
-      const selectedGroup = document.getElementById('applyFixedGroupSelect').value;
-      const visible = getVisibleFixedRoster();
-      if (!selectedGroup || visible.length === 0) {
-        showToast('⚠️ 請先在「⭐ 固定名單」建立您的群組與成員');
+      if (!isAdmin || !currentAdmin || !selectedSessionId) return;
+      const groupName = document.getElementById('applyFixedGroupSelect').value;
+      if (!groupName) {
+        showToast('⚠️ 請先在「⭐ 固定名單」建立群組');
         return;
       }
-
-      const groupMembers = visible.filter(m => String(m.groupName || '預設群組').trim() === selectedGroup);
+      const groupMembers = getMyFixedRoster().filter(m => (String(m.groupName || '預設群組').trim() || '預設群組') === groupName);
+      if (groupMembers.length === 0) {
+        showToast('⚠️ 這個群組目前沒有成員');
+        return;
+      }
       const existingNames = new Set((rosterData[selectedSessionId] || []).map(r => String(r.name || '').trim()));
-      const toAdd = groupMembers.filter(m => m.name && !existingNames.has(String(m.name).trim()));
-
+      const toAdd = groupMembers.filter(m => !existingNames.has(String(m.name || '').trim()));
       if (toAdd.length === 0) {
-        showToast(`✅ 「${selectedGroup}」的成員都已經在本場名單中囉！`);
+        showToast(`ℹ️ 「${groupName}」成員皆已在本場名單中`);
         return;
       }
 
       const btn = document.getElementById('applyFixedToSessionBtn');
-      const originalText = btn.textContent;
       btn.disabled = true;
       btn.textContent = `帶入中 (0/${toAdd.length})...`;
-
-      let successCount = 0;
+      let added = 0;
       try {
-        for (let i = 0; i < toAdd.length; i++) {
-          const m = toAdd[i];
-          btn.textContent = `帶入中 (${i + 1}/${toAdd.length})...`;
+        for (const m of toAdd) {
           const res = await apiPost({
             action: 'register',
             sessionId: selectedSessionId,
-            name: String(m.name).trim(),
-            visited: String(m.visited || 'yes').trim(),
-            skill: String(m.skill || 'slow').trim(),
-            paddle: String(m.paddle || 'own_or_borrow').trim(),
+            name: m.name,
+            visited: m.visited || 'yes',
+            skill: m.skill || 'slow',
+            paddle: m.paddle || 'own_or_borrow',
             isFixed: true
           });
-          if (res && res.ok) successCount++;
+          if (res && res.ok) added++;
+          btn.textContent = `帶入中 (${added}/${toAdd.length})...`;
         }
+        showToast(`✅ 已從「${groupName}」帶入 ${added} 位固定成員`);
         await syncFromCloud(false);
-        activeTab = 'confirmed';
-        renderWorkspace();
-        showToast(`⭐ 已從「${selectedGroup}」帶入 ${successCount} 位成員！`);
       } catch (err) {
-        showToast('⚠️ 帶入過程發生連線異常，請重新整理確認');
+        showToast('⚠️ 帶入過程中發生連線異常');
       } finally {
         btn.disabled = false;
-        btn.textContent = originalText;
+        btn.textContent = '帶入固定名單';
       }
     });
 
@@ -1320,13 +1327,14 @@
       const dateISO = document.getElementById('newSessionDate').value;
       const time = document.getElementById('newSessionTime').value.trim() || '20:00 - 22:00';
       const maxCapacity = Math.max(1, parseInt(document.getElementById('newSessionCap').value, 10) || DEFAULT_MAX_CONFIRMED);
-      const feeVal = document.getElementById('newSessionFee').value;
-      const fee = feeVal !== '' ? Math.max(0, parseInt(feeVal, 10) || 0) : 60;
-      const locationSelectVal = document.getElementById('newSessionLocationSelect').value;
-      const locationCustomVal = document.getElementById('newSessionLocationCustom').value.trim();
-      const selectedLocation = locationSelectVal === 'custom' ? locationCustomVal : locationSelectVal;
-      const extraNote = document.getElementById('newSessionNote').value.trim();
-      const note = [selectedLocation, extraNote].filter(Boolean).join(' ｜ ');
+      const feeVal = parseInt(document.getElementById('newSessionFee').value, 10);
+      const fee = isNaN(feeVal) ? 60 : Math.max(0, feeVal);
+      const locPreset = document.getElementById('newSessionLocationPreset').value;
+      const location = locPreset === '__custom__'
+        ? document.getElementById('newSessionLocationCustom').value.trim()
+        : locPreset;
+      const rawNote = document.getElementById('newSessionNote').value.trim();
+      const note = [location, rawNote].filter(Boolean).join('｜');
       const status = document.getElementById('newSessionStatus').value;
       if (!dateISO) return;
 
@@ -1351,7 +1359,7 @@
         }
         selectedSessionId = res.id;
         closeAddSessionModal();
-        showToast(`✅ 已新增場次：${dateISO}（團主：${res.hostName}）`);
+        showToast(`✅ 已新增場次：${dateISO}（$${fee}/人，團主：${res.hostName}）`);
         await syncFromCloud(false);
       } catch (err) {
         showToast('⚠️ 連線失敗，請稍後再試');
@@ -1441,6 +1449,7 @@
         showToast('⚠️ 連線失敗，請確認網路後再試');
       } finally {
         submitBtn.disabled = false;
+        submitBtn.textContent = currentLang === 'zh' ? '立即報名' : 'Register Now';
       }
     });
 
