@@ -478,6 +478,22 @@
           <label for="newSessionNote" class="block text-sm font-bold text-slate-700 mb-1">備註（選填）</label>
           <input type="text" id="newSessionNote" placeholder="例如：4塊場地，含1塊慢速區" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
+
+        <!-- 【新增】報名權限設定 -->
+        <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+          <label for="newSessionRegType" class="block text-xs font-extrabold text-amber-900">🔒 報名權限設定</label>
+          <select id="newSessionRegType" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <option value="OPEN">開放所有人報名</option>
+            <option value="RESTRICTED">限制特定群組名單才能報名</option>
+          </select>
+          <div id="allowedGroupWrapper" class="hidden">
+            <label for="newSessionAllowedGroup" class="block text-xs font-bold text-amber-800 mb-1">選擇允許報名的群組（來自固定名單）</label>
+            <select id="newSessionAllowedGroup" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="">請先建立固定名單群組</option>
+            </select>
+          </div>
+        </div>
+
         <div class="p-3 rounded-2xl bg-green-50/70 border border-green-200 space-y-2.5">
           <p class="text-xs font-extrabold text-green-900">💬 本場專屬 LINE 社群（選填）</p>
           <input type="text" id="newSessionLineName" placeholder="社群名稱（例：YO-YO週一好球）" class="w-full px-3 py-2 rounded-xl border border-green-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-green-500" />
@@ -619,7 +635,7 @@
         <button type="button" id="closeFixedListModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
       </div>
       <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-        各團主可建立自己的固定名單群組（如：週一團、練球團、週五團），開團時即可下拉選擇帶入。
+        各團主可建立自己的固定名單群組（如：週一團、練球團、週五團），開團時即可下拉選擇帶入或設為限制報名群組。
       </p>
 
       <!-- Add Fixed Member Form -->
@@ -780,6 +796,8 @@
               hostName: s.hostName || '總召',
               lineName: s.lineName || '',
               lineUrl: s.lineUrl || '',
+              regType: String(s.regType || 'OPEN').toUpperCase() === 'RESTRICTED' ? 'RESTRICTED' : 'OPEN',
+              allowedGroup: String(s.allowedGroup || '').trim(),
               isPast: s.status === 'closed',
               isCustom: true
             };
@@ -875,13 +893,13 @@
 
     function updateFixedGroupDropdown() {
       const sel = document.getElementById('applyFixedGroupSelect');
-      if (!sel) return;
+      const allowedSel = document.getElementById('newSessionAllowedGroup');
       const groups = getMyFixedGroups();
-      if (groups.length === 0) {
-        sel.innerHTML = '<option value="">尚無固定群組</option>';
-      } else {
-        sel.innerHTML = groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-      }
+      const optionsHtml = groups.length === 0
+        ? '<option value="">尚無固定群組</option>'
+        : groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      if (sel) sel.innerHTML = optionsHtml;
+      if (allowedSel) allowedSel.innerHTML = optionsHtml;
     }
 
     function renderFixedModalList() {
@@ -973,7 +991,7 @@
 
       const filtered = q
         ? sessions.filter(s => {
-            const haystack = [s.dateISO, s.mmdd, s.time, s.note, s.hostName, s.lineName].join(' ').toLowerCase();
+            const haystack = [s.dateISO, s.mmdd, s.time, s.note, s.hostName, s.lineName, s.allowedGroup].join(' ').toLowerCase();
             return haystack.includes(q);
           })
         : sessions;
@@ -994,6 +1012,7 @@
         const isSelected = s.id === selectedSessionId;
         const isFull = list.length >= cap;
         const weekday = getWeekdayLabel(s.dayOfWeek);
+        const isRestricted = s.regType === 'RESTRICTED' && s.allowedGroup;
 
         const wrapper = document.createElement('div');
         wrapper.className = 'relative';
@@ -1026,6 +1045,7 @@
               <span class="text-slate-300">|</span>
               <span>💵 $${Number(s.fee || 0)}/人</span>
             </p>
+            ${isRestricted ? `<p class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">🔒 限「${escapeHtml(s.allowedGroup)}」報名</p>` : ''}
             ${s.note ? `<p class="text-teal-700 font-medium truncate">📍 ${escapeHtml(s.note)}</p>` : ''}
           </div>
           <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center gap-3 text-xs font-bold">
@@ -1096,12 +1116,15 @@
       const cap = getSessionCap(session);
       const fee = Number(session.fee || 0);
       const weekday = getWeekdayLabel(session.dayOfWeek);
+      const isRestricted = session.regType === 'RESTRICTED' && session.allowedGroup;
 
       document.getElementById('badgeFeeTitle').textContent = `費用：1人 $${fee}元`;
       document.getElementById('badgeCourtTitle').textContent = `場地與人數上限：上限 ${cap} 人`;
       document.getElementById('badgeCourtNote').textContent = session.note || `本場團主：${session.hostName}`;
       document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${weekday} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
-      document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。`;
+      document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。${
+        isRestricted ? ` <span class="font-bold text-amber-700">🔒 本場僅限「${escapeHtml(session.allowedGroup)}」群組名單內的球友報名。</span>` : ''
+      }`;
       capHint.textContent = `本場正取上限 ${cap} 人`;
 
       const lineName = session.lineName || DEFAULT_LINE_NAME;
@@ -1110,7 +1133,11 @@
       document.getElementById('lineJoinBtn').href = lineUrl;
 
       document.getElementById('selectedSessionText').textContent = `${weekday} ${session.mmdd} ${session.time}`;
-      document.getElementById('selectedSessionBadge').textContent = session.isPast ? '已結束' : '報名中';
+      document.getElementById('selectedSessionBadge').textContent = session.isPast
+        ? '已結束'
+        : isRestricted
+          ? `🔒 限「${session.allowedGroup}」報名`
+          : '開放報名中';
 
       const list = rosterData[session.id] || [];
       const confirmed = list.slice(0, cap);
@@ -1414,6 +1441,9 @@
 
     // Add Session Modal
     document.getElementById('openAddSessionBtn').addEventListener('click', () => {
+      updateFixedGroupDropdown();
+      document.getElementById('newSessionRegType').value = 'OPEN';
+      document.getElementById('allowedGroupWrapper').classList.add('hidden');
       const m = document.getElementById('addSessionModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1422,6 +1452,9 @@
     document.getElementById('cancelAddSessionBtn').addEventListener('click', closeAddSessionModal);
     document.getElementById('newSessionLocationPreset').addEventListener('change', (e) => {
       document.getElementById('newSessionLocationCustom').classList.toggle('hidden', e.target.value !== '__custom__');
+    });
+    document.getElementById('newSessionRegType').addEventListener('change', (e) => {
+      document.getElementById('allowedGroupWrapper').classList.toggle('hidden', e.target.value !== 'RESTRICTED');
     });
     document.getElementById('addSessionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1436,8 +1469,16 @@
       const location = preset === '__custom__' ? customLoc : preset;
       const noteRaw = document.getElementById('newSessionNote').value.trim();
       const note = [location, noteRaw].filter(Boolean).join(' · ');
+      const regType = document.getElementById('newSessionRegType').value;
+      const allowedGroup = regType === 'RESTRICTED' ? document.getElementById('newSessionAllowedGroup').value.trim() : '';
       const lineName = document.getElementById('newSessionLineName').value.trim();
       const lineUrl = document.getElementById('newSessionLineUrl').value.trim();
+
+      if (regType === 'RESTRICTED' && !allowedGroup) {
+        showToast('請先選擇允許報名的群組，或先到「固定名單」建立群組！');
+        return;
+      }
+
       const btn = document.getElementById('confirmAddSessionBtn');
       btn.disabled = true;
       btn.textContent = '新增中...';
@@ -1453,6 +1494,8 @@
           maxCapacity,
           fee,
           note,
+          regType,
+          allowedGroup,
           lineName,
           lineUrl,
           hostName: currentAdmin.name,
