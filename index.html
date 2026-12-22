@@ -731,7 +731,7 @@
     function getMyFixedRoster() {
       if (!isAdmin || !currentAdmin) return [];
       if (currentAdmin.role === 'SUPER_ADMIN') return fixedRoster;
-      return fixedRoster.filter(m => !m.owner || String(m.owner) === String(currentAdmin.name));
+      return fixedRoster.filter(m => String(m.owner || '').trim() === String(currentAdmin.name || '').trim());
     }
 
     function getMyFixedGroups() {
@@ -1322,7 +1322,8 @@
           paddle
         });
         if (res && res.ok) {
-          fixedRoster.push({ id: res.id, name, visited, skill, paddle, groupName, owner: res.owner || currentAdmin.name });
+          const savedGroupName = res.groupName || groupName;
+          fixedRoster.push({ id: res.id, name, visited, skill, paddle, groupName: savedGroupName, owner: res.owner || currentAdmin.name });
           document.getElementById('fixedNameInput').value = '';
           renderFixedModalList();
           updateFixedGroupDropdown();
