@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福氣教會 YO-YO週一好球！跨世代匹克同樂會</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0f766e',
+              emerald: '#16a34a',
+              amber: '#f59e0b',
+              cream: '#fdfbf7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fdfbf7;
+      background-image: radial-gradient(#d1fae5 0.7px, transparent 0.7px), radial-gradient(#fef3c7 0.7px, #fdfbf7 0.7px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .line-green {
+      background-color: #06C755;
+    }
+    .line-green:hover {
+      background-color: #05b34c;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: slideUpFade 0.35s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-toast {
+      animation: toastIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-16">
+  <div class="max-w-3xl mx-auto px-4 pt-4 sm:pt-6">
+    <!-- Top Bar: Admin Toggle & Language Toggle -->
+    <div class="flex items-center justify-end gap-2 mb-3">
+      <button
+        id="adminToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-sm font-semibold text-slate-600 hover:bg-slate-50 active:scale-95 transition"
+        aria-label="Admin Mode"
+      >
+        <span id="adminToggleIcon">🔒</span>
+        <span id="adminToggleText">管理員登入</span>
+      </button>
+      <button
+        id="langToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-teal-200 shadow-sm text-sm font-semibold text-teal-800 hover:bg-teal-50 active:scale-95 transition"
+        aria-label="Switch Language"
+      >
+        <span>🌐</span>
+        <span id="langToggleText">中文 / EN</span>
+      </button>
+    </div>
+
+    <!-- 1. Header & Brand Area -->
+    <header class="glass-card rounded-3xl shadow-md border border-teal-100 p-6 sm:p-8 text-center mb-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-teal-600 via-emerald-500 to-amber-400"></div>
+
+      <!-- Custom Inline SVG Logo -->
+      <div class="flex justify-center mb-4">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-teal-50 to-amber-50 border-2 border-amber-200 shadow-inner flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YO-YO Pickleball Logo">
+            <g transform="rotate(-24 60 60)">
+              <rect x="34" y="18" width="52" height="58" rx="22" fill="#0f766e" stroke="#115e59" stroke-width="3" />
+              <rect x="38" y="22" width="44" height="50" rx="18" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+              <rect x="52" y="74" width="16" height="30" rx="5" fill="#1e293b" />
+              <line x1="52" y1="82" x2="68" y2="82" stroke="#f59e0b" stroke-width="2.5" />
+              <line x1="52" y1="90" x2="68" y2="90" stroke="#f59e0b" stroke-width="2.5" />
+              <rect x="57.5" y="28" width="5" height="14" rx="2" fill="#fde68a" opacity="0.9" />
+              <rect x="53" y="32.5" width="14" height="5" rx="2" fill="#fde68a" opacity="0.9" />
+            </g>
+            <circle cx="74" cy="70" r="24" fill="#fbbf24" stroke="#d97706" stroke-width="3" />
+            <circle cx="62" cy="58" r="2.8" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+            <circle cx="74" cy="53" r="2.8" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+            <circle cx="86" cy="58" r="2.8" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+            <circle cx="67" cy="68" r="2.5" fill="#78350f" />
+            <circle cx="81" cy="68" r="2.5" fill="#78350f" />
+            <path d="M67 76 Q74 84 81 76" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M89 34 C89 29 96 29 96 34 C96 38 89 43 89 43 C89 43 82 38 82 34 C82 29 89 29 89 34 Z" fill="#ef4444" />
+          </svg>
+        </div>
+      </div>
+
+      <p id="orgTag" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wider mb-2">
+        Blessing Church YO-YO Monday Good Shot!
+      </p>
+      <h1 id="mainTitle" class="text-2xl sm:text-3xl font-black text-teal-900 tracking-tight leading-snug">
+        福氣教會 YO-YO週一好球！
+      </h1>
+      <p id="subTitle" class="text-base sm:text-lg font-bold text-amber-600 mt-1">
+        跨世代匹克同樂會
+      </p>
+    </header>
+
+    <!-- 2. Quick Info Badges -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5" aria-label="Activity Fees and Info">
+      <div class="glass-card rounded-2xl p-4 shadow-sm border border-teal-100 flex items-center gap-3.5">
+        <span class="text-2xl shrink-0">🎽</span>
+        <div>
+          <p id="badgeFeeTitle" class="text-sm font-bold text-slate-800">費用：1人 $60元</p>
+          <p id="badgeFeeNote" class="text-xs text-slate-500">含場地與用球</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-4 shadow-sm border border-amber-200 bg-amber-50/60 flex items-start gap-3.5">
+        <span class="text-2xl shrink-0 mt-0.5">🏓</span>
+        <div>
+          <p id="badgePaddleTitle" class="text-sm font-bold text-slate-800">球拍借用</p>
+          <p id="badgePaddleNote" class="text-xs text-slate-600 leading-relaxed">建議自己準備或跟球友借，球場可租借但需要押金</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-4 shadow-sm border border-emerald-100 flex items-center gap-3.5 sm:col-span-2">
+        <span class="text-2xl shrink-0">🏟️</span>
+        <div>
+          <p id="badgeCourtTitle" class="text-sm font-bold text-slate-800">場地與人數：4塊場地（其中1塊為慢速區）｜上限 32 人</p>
+          <p id="badgeCourtNote" class="text-xs text-slate-500">慢速區適合新手與喜歡溫和來回的球友，輕鬆享受跨世代同樂！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Schedule Rules & Announcement Banner -->
+    <section class="glass-card rounded-2xl shadow-sm border border-emerald-200 p-4 sm:p-5 mb-5">
+      <div class="space-y-2 text-sm text-slate-700 leading-relaxed">
+        <p class="flex items-start gap-2">
+          <span class="shrink-0">📅</span>
+          <span id="ruleTime"><strong class="text-teal-800">活動時間：</strong>每週一 20:00 - 22:00</span>
+        </p>
+        <p class="flex items-start gap-2">
+          <span class="shrink-0">⏰</span>
+          <span id="ruleOpen"><strong class="text-teal-800">報名規則：</strong>每場正取上限 32 人；若額滿將自動排入備取。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. LINE Official Account Card -->
+    <section class="rounded-2xl shadow-sm border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 id="lineTitle" class="text-base font-bold text-green-900 flex items-center gap-2">
+          <span>💬</span> 加入福氣教會 YO-YO 官方帳號
+        </h2>
+        <p id="lineDesc" class="text-xs sm:text-sm text-green-800 leading-relaxed">
+          加入好友後，若您排入備取，遞補成功時將即時收到 LINE 通知。
+        </p>
+      </div>
+      <button
+        id="lineJoinBtn"
+        type="button"
+        class="line-green text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm active:scale-95 transition shrink-0 text-center"
+      >
+        <span id="lineBtnText">加入 LINE 好友</span>
+      </button>
+    </section>
+
+    <!-- 5. Session Date Selection -->
+    <section class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+        <h2 id="selectDateTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+          <span>🗓️</span> 請選擇要報名的日子
+        </h2>
+        <div class="flex items-center gap-2">
+          <span id="capHint" class="text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+            每場正取上限 32 人
+          </span>
+          <button
+            id="openFixedListBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          >
+            <span id="fixedListBtnText">⭐ 固定名單</span>
+          </button>
+          <button
+            id="openAddSessionBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          >
+            <span id="addSessionBtnText">+ 新增場次日期</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="sessionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Dynamically rendered session cards -->
+      </div>
+    </section>
+
+    <!-- 6. Interactive Registration Form & Live Roster -->
+    <section id="workspaceSection" class="space-y-6 animate-fade-in">
+      <!-- Selected Session Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-600 text-white p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p id="selectedLabel" class="text-xs text-teal-100 font-medium">目前選擇場次</p>
+          <h3 id="selectedSessionText" class="text-xl font-black tracking-tight mt-0.5">載入中...</h3>
+        </div>
+        <div id="selectedSessionBadge" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">
+          報名中
+        </div>
+      </div>
+
+      <!-- Registration Form Card -->
+      <div class="glass-card rounded-3xl shadow-md border border-teal-100 p-5 sm:p-6">
+        <h3 id="formTitle" class="text-lg font-extrabold text-teal-900 mb-4 flex items-center gap-2">
+          <span>✍️</span> 填寫報名資料
+        </h3>
+
+        <form id="regForm" class="space-y-4">
+          <!-- Name in Community / Group -->
+          <div>
+            <label for="inputName" class="block text-sm font-bold text-slate-700 mb-1.5">
+              <span id="labelName">社群裡的名稱</span> <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputName"
+              required
+              placeholder="例如：陳小福"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition"
+            />
+          </div>
+
+          <!-- Have you played at the Blessing Church venue before? -->
+          <div>
+            <span class="block text-sm font-bold text-slate-700 mb-2">
+              <span id="labelVisited">是否來過福氣教會場地打球</span> <span class="text-rose-500">*</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-400 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/70">
+                <input type="radio" name="visited" value="yes" required class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioVisitedYes">來過</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/70">
+                <input type="radio" name="visited" value="first" required class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioVisitedFirst">第一次來</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Skill Level Reference -->
+          <div>
+            <span class="block text-sm font-bold text-slate-700 mb-2">
+              <span id="labelSkill">程度參考</span> <span class="text-rose-500">*</span>
+            </span>
+            <div class="grid grid-cols-1 gap-2.5">
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-400 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/70">
+                <input type="radio" name="skill" value="never" required class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioSkillNever">1. 沒打過</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-emerald-400 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/70">
+                <input type="radio" name="skill" value="slow" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioSkillSlow">2. 喜歡打慢速來回的球</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/70">
+                <input type="radio" name="skill" value="fast" required class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioSkillFast">3. 喜歡打快速來回的球</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Paddle Preparation Method -->
+          <div>
+            <span class="block text-sm font-bold text-slate-700 mb-2">
+              <span id="labelPaddleNeeds">球拍準備方式</span> <span class="text-rose-500">*</span>
+            </span>
+            <p id="paddlePolicyHint" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-2.5 leading-relaxed">
+              💡 建議自己準備或跟球友借，球場可租借但需要押金。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-400 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/70">
+                <input type="radio" name="paddle" value="own_or_borrow" checked required class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioPaddleOwnBorrow">自備球拍 / 跟球友借</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/70">
+                <input type="radio" name="paddle" value="rent" required class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
+                <span class="text-sm font-medium text-slate-800" id="radioPaddleRent">球場租借（需押金）</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="submitBtn"
+            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-base shadow-md active:scale-[0.99] transition"
+          >
+            立即報名
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Roster Section (Collapsed by Default) -->
+      <div class="glass-card rounded-3xl shadow-md border border-teal-100 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="rosterTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+              <span>📋</span> 報名人數統計
+            </h3>
+            <p id="rosterSummaryStats" class="text-sm font-bold text-slate-700 mt-1">
+              正取 <span class="text-teal-700 text-base">0</span> / 32 人
+              <span class="text-slate-300 mx-1.5">|</span>
+              備取 <span class="text-amber-600 text-base">0</span> 人
+            </p>
+          </div>
+          <button
+            type="button"
+            id="toggleRosterBtn"
+            aria-expanded="false"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-sm font-bold active:scale-95 transition"
+          >
+            <span id="toggleRosterBtnText">查看正取 / 備取名單 (點此展開)</span>
+            <svg id="toggleRosterChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Expandable Roster Panel (HIDDEN by default) -->
+        <div id="rosterCollapsiblePanel" class="hidden mt-5 pt-5 border-t border-slate-200/80">
+          <!-- Admin quick action -->
+          <div id="adminRosterBar" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <span id="adminRosterHint" class="text-xs font-bold text-amber-900">🔑 管理員模式：可取消報名，或一鍵帶入固定名單</span>
+            <button
+              type="button"
+              id="applyFixedToSessionBtn"
+              class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+            >
+              帶入固定名單
+            </button>
+          </div>
+
+          <!-- Tabs -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 mb-4">
+            <button
+              type="button"
+              id="tabConfirmed"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-800 shadow-sm transition"
+            >
+              正取名單 (<span id="confirmedCountBadge">0</span>)
+            </button>
+            <button
+              type="button"
+              id="tabWaitlist"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-teal-800 transition"
+            >
+              備取名單 (<span id="waitlistCountBadge">0</span>)
+            </button>
+          </div>
+
+          <div id="confirmedListContainer" class="space-y-2.5"></div>
+          <div id="waitlistContainer" class="space-y-2.5 hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 mt-10 px-4 space-y-1">
+      <p id="footerCopy" class="font-semibold text-slate-600">© 2026 福氣教會 YO-YO週一好球！跨世代匹克同樂會</p>
+      <p id="footerHint">本頁面已串接 Google 試算表雲端資料庫，支援多團主即時同步報名。</p>
+    </footer>
+  </div>
+
+  <!-- LINE Official Account Modal -->
+  <div id="lineModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
+      <div class="w-14 h-14 rounded-full bg-green-100 text-2xl flex items-center justify-center mx-auto mb-3">💬</div>
+      <h3 id="modalTitle" class="text-lg font-extrabold text-green-900 mb-2">串接福氣教會 LINE 官方帳號</h3>
+      <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed mb-5">
+        正式上線時，您可以將此按鈕連結換成教會的 LINE 官方帳號網址（例如 https://lin.ee/your-id），即可讓球友一鍵加入好友並接收備取遞補通知。
+      </p>
+      <button
+        type="button"
+        id="closeLineModal"
+        class="w-full py-2.5 rounded-xl line-green text-white font-bold text-sm transition"
+      >
+        我知道了
+      </button>
+    </div>
+  </div>
+
+  <!-- Add New Session Modal -->
+  <div id="addSessionModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="addModalTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+          <span>🗓️</span> 新增場次日期
+        </h3>
+        <button type="button" id="closeAddSessionModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
+      </div>
+      <form id="addSessionForm" class="space-y-4">
+        <div>
+          <label for="newSessionDate" id="labelNewDate" class="block text-sm font-bold text-slate-700 mb-1">日期 *</label>
+          <input type="date" id="newSessionDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newSessionTime" id="labelNewTime" class="block text-sm font-bold text-slate-700 mb-1">時間 *</label>
+            <input type="text" id="newSessionTime" value="20:00 - 22:00" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="newSessionCap" id="labelNewCap" class="block text-sm font-bold text-slate-700 mb-1">人數上限 *</label>
+            <input type="number" id="newSessionCap" value="32" min="1" max="200" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label for="newSessionNote" id="labelNewNote" class="block text-sm font-bold text-slate-700 mb-1">備註（選填）</label>
+          <input type="text" id="newSessionNote" placeholder="例如：4塊場地，含1塊慢速區" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="newSessionStatus" id="labelNewStatus" class="block text-sm font-bold text-slate-700 mb-1">狀態</label>
+          <select id="newSessionStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="open">開放報名</option>
+            <option value="closed">已結束</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button type="button" id="cancelAddSessionBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
+          <button type="submit" id="confirmAddSessionBtn" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">新增場次</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Custom Session Confirmation Modal -->
+  <div id="deleteSessionModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-2xl flex items-center justify-center mx-auto mb-3">🗑️</div>
+      <h3 id="deleteSessionTitle" class="text-lg font-extrabold text-slate-900 mb-2">確定要刪除此場次嗎？</h3>
+      <p id="deleteSessionDesc" class="text-sm text-slate-600 mb-5"></p>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" id="deleteSessionNoBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
+        <button type="button" id="deleteSessionYesBtn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancelModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-in">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-2xl flex items-center justify-center mx-auto mb-3">⚠️</div>
+      <h3 id="cancelModalTitle" class="text-lg font-extrabold text-slate-900 mb-2">確定要取消報名嗎？</h3>
+      <p id="cancelModalDesc" class="text-sm text-slate-600 mb-5"></p>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          id="cancelNoBtn"
+          class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+        >
+          再想想
+        </button>
+        <button
+          type="button"
+          id="cancelYesBtn"
+          class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition"
+        >
+          確定取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl max-w-[90vw] text-center"
+  ></div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
+      <div class="w-12 h-12 rounded-full bg-teal-100 text-xl flex items-center justify-center mx-auto mb-3">🔐</div>
+      <h3 id="adminModalTitle" class="text-lg font-extrabold text-teal-900 text-center mb-1">管理員驗證</h3>
+      <p id="adminModalDesc" class="text-xs text-slate-500 text-center mb-4">輸入您在 Google 試算表 Admins 分頁設定的密碼，即可解鎖管理權限</p>
+      <form id="adminLoginForm" class="space-y-3">
+        <input
+          type="password"
+          id="adminPasswordInput"
+          required
+          placeholder="請輸入管理密碼"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+        />
+        <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 text-center">密碼錯誤，請再試一次</p>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" id="adminLoginCancelBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
+          <button type="submit" id="adminLoginSubmitBtn" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">解鎖</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fixed Roster Management Modal -->
+  <div id="fixedListModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="fixedModalTitle" class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+          <span>⭐</span> 管理固定名單
+        </h3>
+        <button type="button" id="closeFixedListModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
+      </div>
+      <p id="fixedModalDesc" class="text-xs text-slate-500 mb-3 leading-relaxed">
+        目前固定名單從 Google 試算表的 FixedRoster 分頁讀取，您也可以直接在試算表編輯。
+      </p>
+      <div id="fixedMembersContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Constants & Cloud API Configuration
+    // =========================================================================
+    const DEFAULT_MAX_CONFIRMED = 32;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzumWNsOl86G14Un-vynTRO9_E52dsYGLq4A7a3JFUbSDcikJUakTX-EoRFvEbAlPTF/exec';
+
+    const i18n = {
+      zh: {
+        adminLogin: '管理員登入',
+        confirmedShort: '正取',
+        waitlistShort: '備取',
+        cancelBtn: '取消報名',
+        confirmAdd: '新增場次',
+        toastSessionDeleted: (label) => `🗑️ 已刪除場次：${label}`,
+        toastConfirmed: (name) => `🎉 ${name} 報名成功！（已排入正取）`,
+        toastWaitlist: (name, pos) => `⏳ ${name} 已排入備取第 ${pos} 位`,
+        toastCancelled: (name) => `已取消 ${name} 的報名`
+      },
+      en: {
+        adminLogin: 'Admin Login',
+        confirmedShort: 'Confirmed',
+        waitlistShort: 'Waitlist',
+        cancelBtn: 'Cancel',
+        confirmAdd: 'Add Session',
+        toastSessionDeleted: (label) => `🗑️ Session deleted: ${label}`,
+        toastConfirmed: (name) => `🎉 ${name} confirmed!`,
+        toastWaitlist: (name, pos) => `⏳ ${name} added to waitlist #${pos}`,
+        toastCancelled: (name) => `Cancelled ${name}'s registration`
+      }
+    };
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let currentLang = 'zh';
+    let sessions = [];
+    let selectedSessionId = null;
+    let activeTab = 'confirmed';
+    let isRosterExpanded = false;
+    let isAdmin = false;
+    let currentAdmin = null;
+    let availableHosts = [];
+    let fixedRoster = [];
+    let rosterData = {};
+    let pendingCancel = null;
+    let pendingDeleteSession = null;
+
+    // =========================================================================
+    // Cloud API Helper Functions
+    // =========================================================================
+    function canManageSession(session) {
+      if (!isAdmin || !currentAdmin || !session) return false;
+      if (currentAdmin.role === 'SUPER_ADMIN') return true;
+      return String(session.hostName || '') === String(currentAdmin.name || '');
+    }
+
+    async function apiGet() {
+      const res = await fetch(`${API_URL}?t=${Date.now()}`, { method: 'GET' });
+      return await res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function syncFromCloud(showMsg = false) {
+      try {
+        const data = await apiGet();
+        if (!data || !data.ok) {
+          throw new Error(data && data.error ? data.error : '無法讀取資料');
+        }
+        availableHosts = Array.isArray(data.hosts) ? data.hosts : [];
+        fixedRoster = Array.isArray(data.fixedRoster) ? data.fixedRoster : [];
+        rosterData = data.rosterData || {};
+
+        if (Array.isArray(data.sessions) && data.sessions.length > 0) {
+          sessions = data.sessions.map(s => {
+            const iso = String(s.dateISO || '').slice(0, 10);
+            const d = iso ? parseISOToLocalDate(iso) : new Date();
+            return {
+              id: s.id,
+              dateISO: iso,
+              mmdd: formatMMDD(d),
+              dayOfWeek: d.getDay(),
+              time: s.time || '20:00 - 22:00',
+              maxCapacity: Number(s.maxCapacity) || DEFAULT_MAX_CONFIRMED,
+              note: s.note || '',
+              hostName: s.hostName || '總召',
+              isPast: s.status === 'closed',
+              isCustom: true
+            };
+          });
+          sessions.sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+        } else {
+          sessions = [];
+        }
+
+        if (!selectedSessionId || !sessions.some(s => s.id === selectedSessionId)) {
+          const firstActive = sessions.find(s => !s.isPast) || sessions[0];
+          selectedSessionId = firstActive ? firstActive.id : null;
+        }
+
+        renderSessions();
+        renderWorkspace();
+        if (showMsg) showToast('☁️ 已同步最新雲端名單');
+      } catch (err) {
+        console.warn('Cloud sync failed:', err);
+        showToast('⚠️ 雲端連線異常，請確認網路或稍後再試');
+      }
+    }
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseISOToLocalDate(iso) {
+      const parts = String(iso).split('-').map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+      return new Date();
+    }
+
+    function formatMMDD(date) {
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${m}/${d}`;
+    }
+
+    function getWeekdayLabel(dayOfWeek) {
+      const zh = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const en = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return currentLang === 'zh' ? zh[dayOfWeek] : en[dayOfWeek];
+    }
+
+    function getSessionCap(session) {
+      return (session && Number(session.maxCapacity)) || DEFAULT_MAX_CONFIRMED;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden', 'animate-toast');
+      void el.offsetWidth;
+      el.classList.add('animate-toast');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3000);
+    }
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.getElementById('langToggleText').textContent = currentLang === 'zh' ? '中文 / EN' : 'EN / 中文';
+      document.getElementById('submitBtn').textContent = currentLang === 'zh' ? '立即報名' : 'Register Now';
+      document.getElementById('confirmAddSessionBtn').textContent = t.confirmAdd;
+      updateAdminUI();
+    }
+
+    function closeAddSessionModal() {
+      const modal = document.getElementById('addSessionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateAdminUI() {
+      const t = i18n[currentLang];
+      const adminBtn = document.getElementById('adminToggleBtn');
+      document.getElementById('adminToggleIcon').textContent = isAdmin ? '🔓' : '🔒';
+      document.getElementById('adminToggleText').textContent = isAdmin && currentAdmin
+        ? `${currentAdmin.name} (${currentAdmin.role === 'SUPER_ADMIN' ? '總召' : '團主'}) 登出`
+        : t.adminLogin;
+      adminBtn.className = isAdmin
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 shadow-sm text-sm font-bold text-amber-900 hover:bg-amber-200 active:scale-95 transition'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-sm font-semibold text-slate-600 hover:bg-slate-50 active:scale-95 transition';
+
+      document.getElementById('openFixedListBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('openAddSessionBtn').classList.toggle('hidden', !isAdmin);
+      const currentSession = sessions.find(s => s.id === selectedSessionId);
+      document.getElementById('adminRosterBar').classList.toggle('hidden', !canManageSession(currentSession));
+    }
+
+    function renderSessions() {
+      const grid = document.getElementById('sessionGrid');
+      const t = i18n[currentLang];
+      grid.innerHTML = '';
+
+      if (sessions.length === 0) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">
+            目前尚無開放報名的場次，請稍後再來或由管理員新增場次。
+          </div>
+        `;
+        return;
+      }
+
+      sessions.forEach(session => {
+        const list = rosterData[session.id] || [];
+        const cap = getSessionCap(session);
+        const confirmedCount = Math.min(list.length, cap);
+        const waitlistCount = Math.max(0, list.length - cap);
+        const isFull = list.length >= cap;
+        const isSelected = session.id === selectedSessionId;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = session.isPast;
+        btn.className = [
+          'w-full text-left rounded-2xl p-4 border-2 transition shadow-sm',
+          session.isPast
+            ? 'bg-slate-100 border-slate-200 opacity-70 cursor-not-allowed'
+            : isSelected
+              ? 'bg-teal-50 border-teal-600 ring-2 ring-teal-200'
+              : 'bg-white border-slate-200 hover:border-teal-300 active:scale-[0.99]'
+        ].join(' ');
+
+        const dayLabel = getWeekdayLabel(session.dayOfWeek);
+        const statusText = session.isPast ? '已結束' : (isFull ? '已額滿 (可備取)' : '開放報名');
+        const statusClass = session.isPast
+          ? 'bg-slate-200 text-slate-600'
+          : isFull
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-emerald-100 text-emerald-800';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-base font-extrabold ${session.isPast ? 'text-slate-500' : 'text-teal-900'}">
+              ${escapeHtml(dayLabel)} ${escapeHtml(session.mmdd)}
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusClass}">
+              ${statusText}
+            </span>
+          </div>
+          <div class="text-xs ${session.isPast ? 'text-slate-400' : 'text-slate-600'} font-medium mb-1">
+            🕒 ${escapeHtml(session.time)}${session.hostName ? ` ｜ 👤 ${escapeHtml(session.hostName)}` : ''}
+          </div>
+          ${session.note ? `<div class="text-[11px] ${session.isPast ? 'text-slate-400' : 'text-teal-700'} mb-2 truncate">📍 ${escapeHtml(session.note)}</div>` : ''}
+          <div class="flex items-center gap-3 text-xs font-bold pt-2 border-t ${session.isPast ? 'border-slate-200 text-slate-400' : 'border-slate-100 text-slate-700'}">
+            <span>${t.confirmedShort} <strong class="${isFull && !session.isPast ? 'text-amber-600' : 'text-teal-700'}">${confirmedCount}</strong> / ${cap}</span>
+            <span class="text-slate-300">|</span>
+            <span>${t.waitlistShort} <strong class="text-amber-600">${waitlistCount}</strong></span>
+          </div>
+        `;
+
+        if (!session.isPast) {
+          btn.addEventListener('click', () => {
+            if (selectedSessionId !== session.id) {
+              selectedSessionId = session.id;
+              isRosterExpanded = false;
+              renderSessions();
+              renderWorkspace();
+            }
+          });
+        }
+
+        wrapper.appendChild(btn);
+
+        if (session.isCustom && canManageSession(session)) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = '刪除場次';
+          delBtn.className = 'absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md flex items-center justify-center active:scale-95 transition';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pendingDeleteSession = { id: session.id, label: `${dayLabel} ${session.mmdd}` };
+            document.getElementById('deleteSessionDesc').textContent = `刪除「${dayLabel} ${session.mmdd} ${session.time}」後將無法復原。`;
+            const modal = document.getElementById('deleteSessionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+          wrapper.appendChild(delBtn);
+        }
+
+        grid.appendChild(wrapper);
+      });
+    }
+
+    function formatSkillLabel(val) {
+      if (val === 'never') return '1. 沒打過';
+      if (val === 'slow') return '2. 喜歡打慢速來回';
+      if (val === 'fast') return '3. 喜歡打快速來回';
+      return val || '';
+    }
+
+    function renderWorkspace() {
+      const workspace = document.getElementById('workspaceSection');
+      const session = sessions.find(s => s.id === selectedSessionId);
+      if (!session) {
+        workspace.classList.add('hidden');
+        return;
+      }
+      workspace.classList.remove('hidden');
+
+      const dayLabel = getWeekdayLabel(session.dayOfWeek);
+      document.getElementById('selectedSessionText').textContent = `${dayLabel} ${session.mmdd} ${session.time}`;
+      const list = rosterData[session.id] || [];
+      const cap = getSessionCap(session);
+      const confirmed = list.slice(0, cap);
+      const waitlist = list.slice(cap);
+      const isFull = list.length >= cap;
+
+      const badge = document.getElementById('selectedSessionBadge');
+      badge.textContent = session.isPast ? '已結束' : (isFull ? '已額滿 (可排備取)' : '報名中');
+
+      document.getElementById('rosterSummaryStats').innerHTML = `
+        正取 <span class="text-teal-700 text-base">${confirmed.length}</span> / ${cap} 人
+        <span class="text-slate-300 mx-1.5">|</span>
+        備取 <span class="text-amber-600 text-base">${waitlist.length}</span> 人
+      `;
+      document.getElementById('confirmedCountBadge').textContent = confirmed.length;
+      document.getElementById('waitlistCountBadge').textContent = waitlist.length;
+
+      const panel = document.getElementById('rosterCollapsiblePanel');
+      const toggleBtn = document.getElementById('toggleRosterBtn');
+      const toggleText = document.getElementById('toggleRosterBtnText');
+      const chevron = document.getElementById('toggleRosterChevron');
+      panel.classList.toggle('hidden', !isRosterExpanded);
+      toggleBtn.setAttribute('aria-expanded', String(isRosterExpanded));
+      toggleText.textContent = isRosterExpanded ? '隱藏名單' : '查看正取 / 備取名單 (點此展開)';
+      chevron.classList.toggle('rotate-180', isRosterExpanded);
+
+      const tabConfirmed = document.getElementById('tabConfirmed');
+      const tabWaitlist = document.getElementById('tabWaitlist');
+      const confirmedContainer = document.getElementById('confirmedListContainer');
+      const waitlistContainer = document.getElementById('waitlistContainer');
+
+      if (activeTab === 'confirmed') {
+        tabConfirmed.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white text-teal-800 shadow-sm transition';
+        tabWaitlist.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-teal-800 transition';
+        confirmedContainer.classList.remove('hidden');
+        waitlistContainer.classList.add('hidden');
+      } else {
+        tabWaitlist.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white text-amber-700 shadow-sm transition';
+        tabConfirmed.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-teal-800 transition';
+        confirmedContainer.classList.add('hidden');
+        waitlistContainer.classList.remove('hidden');
+      }
+
+      renderRosterCards(confirmedContainer, confirmed, 'confirmed', session);
+      renderRosterCards(waitlistContainer, waitlist, 'waitlist', session);
+      updateAdminUI();
+    }
+
+    function renderRosterCards(container, items, type, session) {
+      const t = i18n[currentLang];
+      container.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 text-sm text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+            ${type === 'confirmed' ? '目前尚無正取報名資料' : '目前尚無備取名單'}
+          </div>
+        `;
+        return;
+      }
+
+      const canManage = canManageSession(session);
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm';
+
+        const numBadgeClass = type === 'confirmed'
+          ? 'bg-teal-100 text-teal-800'
+          : 'bg-amber-100 text-amber-800';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-full ${numBadgeClass} text-xs font-extrabold flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-800 truncate">
+                ${escapeHtml(item.name)}
+                ${item.isFixed ? '<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">固定</span>' : ''}
+              </p>
+              <p class="text-[11px] text-slate-500 truncate">
+                ${item.visited === 'yes' ? '來過' : '第一次來'} · ${escapeHtml(formatSkillLabel(item.skill))} · ${item.paddle === 'rent' ? '租借球拍' : '自備/借拍'}
+              </p>
+            </div>
+          </div>
+          ${canManage ? `
+            <button
+              type="button"
+              data-id="${escapeHtml(item.id)}"
+              data-name="${escapeHtml(item.name)}"
+              class="cancel-reg-btn shrink-0 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold active:scale-95 transition"
+            >
+              ${t.cancelBtn}
+            </button>
+          ` : ''}
+        `;
+
+        const cancelBtnEl = card.querySelector('.cancel-reg-btn');
+        if (cancelBtnEl) {
+          cancelBtnEl.addEventListener('click', () => {
+            pendingCancel = { sessionId: session.id, regId: item.id, name: item.name };
+            document.getElementById('cancelModalDesc').textContent = `確定要取消「${item.name}」的報名嗎？若後方有備取將自動遞補。`;
+            const modal = document.getElementById('cancelModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // Event Listeners
+    // =========================================================================
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      applyLanguage();
+      renderSessions();
+      renderWorkspace();
+    });
+
+    document.getElementById('toggleRosterBtn').addEventListener('click', () => {
+      isRosterExpanded = !isRosterExpanded;
+      renderWorkspace();
+    });
+
+    document.getElementById('tabConfirmed').addEventListener('click', () => {
+      activeTab = 'confirmed';
+      renderWorkspace();
+    });
+
+    document.getElementById('tabWaitlist').addEventListener('click', () => {
+      activeTab = 'waitlist';
+      renderWorkspace();
+    });
+
+    document.getElementById('openAddSessionBtn').addEventListener('click', () => {
+      const modal = document.getElementById('addSessionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('closeAddSessionModal').addEventListener('click', closeAddSessionModal);
+    document.getElementById('cancelAddSessionBtn').addEventListener('click', closeAddSessionModal);
+
+    document.getElementById('openFixedListBtn').addEventListener('click', () => {
+      const container = document.getElementById('fixedMembersContainer');
+      if (!fixedRoster || fixedRoster.length === 0) {
+        container.innerHTML = '<div class="text-center py-4 text-xs text-slate-400">目前尚無固定名單，請在 Google 試算表 FixedRoster 分頁新增。</div>';
+      } else {
+        container.innerHTML = fixedRoster.map(m => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <span class="font-bold text-slate-800">${escapeHtml(m.name)}</span>
+            <span class="text-xs text-slate-500">${escapeHtml(formatSkillLabel(m.skill))}</span>
+          </div>
+        `).join('');
+      }
+      const modal = document.getElementById('fixedListModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('closeFixedListModal').addEventListener('click', () => {
+      const modal = document.getElementById('fixedListModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('adminToggleBtn').addEventListener('click', () => {
+      if (isAdmin) {
+        isAdmin = false;
+        currentAdmin = null;
+        updateAdminUI();
+        renderSessions();
+        renderWorkspace();
+        showToast('已登出管理員模式');
+      } else {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminLoginError').classList.add('hidden');
+        const modal = document.getElementById('adminLoginModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+      }
+    });
+
+    document.getElementById('adminLoginCancelBtn').addEventListener('click', () => {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput').value.trim();
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+      const errEl = document.getElementById('adminLoginError');
+      errEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '驗證中...';
+
+      try {
+        const res = await apiPost({ action: 'login', password: input });
+        if (res && res.ok && res.admin) {
+          isAdmin = true;
+          currentAdmin = { ...res.admin, password: input };
+          const modal = document.getElementById('adminLoginModal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          updateAdminUI();
+          renderSessions();
+          renderWorkspace();
+          showToast(`🔓 歡迎 ${currentAdmin.name}（${currentAdmin.role === 'SUPER_ADMIN' ? '總召' : '團主'}）`);
+        } else {
+          errEl.textContent = (res && res.error) ? res.error : '密碼錯誤，請再試一次';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = '連線失敗，請稍後再試';
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '解鎖';
+      }
+    });
+
+    document.getElementById('addSessionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdmin || !currentAdmin) return;
+      const dateISO = document.getElementById('newSessionDate').value;
+      const time = document.getElementById('newSessionTime').value.trim() || '20:00 - 22:00';
+      const maxCapacity = Math.max(1, parseInt(document.getElementById('newSessionCap').value, 10) || DEFAULT_MAX_CONFIRMED);
+      const note = document.getElementById('newSessionNote').value.trim();
+      const status = document.getElementById('newSessionStatus').value;
+      if (!dateISO) return;
+
+      const btn = document.getElementById('confirmAddSessionBtn');
+      btn.disabled = true;
+      btn.textContent = '建立中...';
+      try {
+        const res = await apiPost({
+          action: 'addSession',
+          password: currentAdmin.password,
+          dateISO,
+          time,
+          maxCapacity,
+          note,
+          hostName: currentAdmin.name,
+          status
+        });
+        if (!res || !res.ok) {
+          showToast(`❌ 新增失敗：${(res && res.error) || '權限不足'}`);
+          return;
+        }
+        selectedSessionId = res.id;
+        closeAddSessionModal();
+        showToast(`✅ 已新增場次：${dateISO}（團主：${res.hostName}）`);
+        await syncFromCloud(false);
+      } catch (err) {
+        showToast('⚠️ 連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = i18n[currentLang].confirmAdd;
+      }
+    });
+
+    document.getElementById('deleteSessionNoBtn').addEventListener('click', () => {
+      pendingDeleteSession = null;
+      const modal = document.getElementById('deleteSessionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('deleteSessionYesBtn').addEventListener('click', async () => {
+      if (!pendingDeleteSession || !currentAdmin) return;
+      const { id, label } = pendingDeleteSession;
+      const btn = document.getElementById('deleteSessionYesBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiPost({
+          action: 'deleteSession',
+          password: currentAdmin.password,
+          sessionId: id
+        });
+        if (!res || !res.ok) {
+          showToast(`❌ ${(res && res.error) || '刪除失敗'}`);
+          return;
+        }
+        pendingDeleteSession = null;
+        const modal = document.getElementById('deleteSessionModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast(i18n[currentLang].toastSessionDeleted(label));
+        await syncFromCloud(false);
+      } catch (err) {
+        showToast('⚠️ 連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedSessionId) return;
+
+      const name = document.getElementById('inputName').value.trim();
+      const visitedInput = document.querySelector('input[name="visited"]:checked');
+      const skillInput = document.querySelector('input[name="skill"]:checked');
+      const paddleInput = document.querySelector('input[name="paddle"]:checked');
+      if (!name || !visitedInput || !skillInput || !paddleInput) return;
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送出報名中...';
+      try {
+        const res = await apiPost({
+          action: 'register',
+          sessionId: selectedSessionId,
+          name,
+          visited: visitedInput.value,
+          skill: skillInput.value,
+          paddle: paddleInput.value,
+          isFixed: false
+        });
+        if (!res || !res.ok) {
+          showToast(`❌ 報名失敗：${(res && res.error) || '請稍後再試'}`);
+          return;
+        }
+        e.target.reset();
+        await syncFromCloud(false);
+        const session = sessions.find(s => s.id === selectedSessionId);
+        const cap = getSessionCap(session);
+        const count = (rosterData[selectedSessionId] || []).length;
+        const t = i18n[currentLang];
+        if (count <= cap) {
+          activeTab = 'confirmed';
+          showToast(t.toastConfirmed(name));
+        } else {
+          activeTab = 'waitlist';
+          showToast(t.toastWaitlist(name, count - cap));
+        }
+        renderWorkspace();
+      } catch (err) {
+        showToast('⚠️ 連線失敗，請確認網路後再試');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('lineJoinBtn').addEventListener('click', () => {
+      const modal = document.getElementById('lineModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('closeLineModal').addEventListener('click', () => {
+      const modal = document.getElementById('lineModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('cancelNoBtn').addEventListener('click', () => {
+      pendingCancel = null;
+      const modal = document.getElementById('cancelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('cancelYesBtn').addEventListener('click', async () => {
+      if (!pendingCancel || !currentAdmin) return;
+      const { sessionId, regId, name } = pendingCancel;
+      const btn = document.getElementById('cancelYesBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiPost({
+          action: 'cancelRegistration',
+          password: currentAdmin.password,
+          sessionId,
+          regId
+        });
+        if (!res || !res.ok) {
+          showToast(`❌ ${(res && res.error) || '取消失敗'}`);
+          return;
+        }
+        pendingCancel = null;
+        const modal = document.getElementById('cancelModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast(i18n[currentLang].toastCancelled(name));
+        await syncFromCloud(false);
+      } catch (err) {
+        showToast('⚠️ 連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // Initialize App
+    // =========================================================================
+    applyLanguage();
+    syncFromCloud(false);
+  </script>
+</body>
+</html>
