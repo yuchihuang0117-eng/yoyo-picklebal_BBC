@@ -165,7 +165,10 @@
         <span class="text-2xl shrink-0">🏟️</span>
         <div>
           <p id="badgeCourtTitle" class="text-sm font-bold text-slate-800">場地與人數上限</p>
+          <div class="flex flex-wrap items-center gap-2">
           <p id="badgeCourtNote" class="text-xs text-slate-500">慢速區適合新手與喜歡溫和來回的球友，輕鬆享受跨世代同樂！</p>
+          <button type="button" id="editSessionNoteBtn" class="hidden px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] font-bold transition">✏️ 修改備註</button>
+        </div>
         </div>
       </div>
     </section>
@@ -294,19 +297,19 @@
           <!-- Skill Level Reference -->
           <div>
             <span class="block text-sm font-bold text-slate-700 mb-2">
-              <span id="labelSkill">程度參考</span> <span class="text-rose-500">*</span>
+              <span id="labelSkill">程度參考（選填）</span>
             </span>
             <div class="grid grid-cols-1 gap-2.5">
               <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-400 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/70">
-                <input type="radio" name="skill" value="never" required class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
+                <input type="radio" name="skill" value="never" class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
                 <span class="text-sm font-medium text-slate-800" id="radioSkillNever">1. 沒打過</span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-emerald-400 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/70">
-                <input type="radio" name="skill" value="slow" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
+                <input type="radio" name="skill" value="slow" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
                 <span class="text-sm font-medium text-slate-800" id="radioSkillSlow">2. 喜歡打慢速來回的球</span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/70">
-                <input type="radio" name="skill" value="fast" required class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
+                <input type="radio" name="skill" value="fast" class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
                 <span class="text-sm font-medium text-slate-800" id="radioSkillFast">3. 喜歡打快速來回的球</span>
               </label>
             </div>
@@ -417,8 +420,8 @@
             </button>
           </div>
 
-          <div id="confirmedListContainer" class="space-y-2.5"></div>
-          <div id="waitlistContainer" class="space-y-2.5 hidden"></div>
+          <div id="confirmedListContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div id="waitlistContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2 hidden"></div>
         </div>
       </div>
     </section>
@@ -444,16 +447,12 @@
           <label for="newSessionDate" class="block text-sm font-bold text-slate-700 mb-1">日期 *</label>
           <input type="date" id="newSessionDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="col-span-1">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
             <label for="newSessionCap" class="block text-xs font-bold text-slate-700 mb-1">人數上限 *</label>
             <input type="number" id="newSessionCap" value="32" min="1" max="200" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-          <div class="col-span-1">
-            <label for="newSessionFee" class="block text-xs font-bold text-slate-700 mb-1">每人收費(元)</label>
-            <input type="number" id="newSessionFee" value="60" min="0" max="5000" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          </div>
-          <div class="col-span-1">
+          <div>
             <label for="newSessionStatus" class="block text-xs font-bold text-slate-700 mb-1">狀態</label>
             <select id="newSessionStatus" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="open">開放報名</option>
@@ -462,8 +461,22 @@
           </div>
         </div>
         <div>
-          <label for="newSessionTime" class="block text-sm font-bold text-slate-700 mb-1">時間 *</label>
-          <input type="text" id="newSessionTime" value="20:00 - 22:00" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">每人收費方式 *</label>
+          <div class="flex items-center gap-2">
+            <select id="newSessionFeeType" class="flex-1 px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="FIXED">1. 固定收費</option>
+              <option value="SPLIT">2. 按球友人數分攤球+場地費</option>
+            </select>
+            <input type="number" id="newSessionFee" value="60" min="0" max="5000" placeholder="金額" class="w-24 px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">時間 *</label>
+          <div class="flex items-center gap-2">
+            <input type="time" id="newSessionStartTime" value="20:00" required class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <span class="text-slate-500 font-bold text-sm">至</span>
+            <input type="time" id="newSessionEndTime" value="22:00" required class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
         </div>
         <div>
           <label for="newSessionLocationPreset" class="block text-sm font-bold text-slate-700 mb-1">地點 *</label>
@@ -502,6 +515,26 @@
         <div class="grid grid-cols-2 gap-3 pt-2">
           <button type="button" id="cancelAddSessionBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
           <button type="submit" id="confirmAddSessionBtn" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">新增場次</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Session Note Modal -->
+  <div id="editNoteModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-teal-900 flex items-center gap-2"><span>✏️</span> 修改場次備註</h3>
+        <button type="button" id="closeEditNoteModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
+      </div>
+      <form id="editNoteForm" class="space-y-4">
+        <div>
+          <label for="editNoteInput" class="block text-xs font-bold text-slate-700 mb-1">場次地點／備註</label>
+          <textarea id="editNoteInput" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="輸入場次備註內容..."></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="cancelEditNoteBtn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
+          <button type="submit" id="saveEditNoteBtn" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">儲存備註</button>
         </div>
       </form>
     </div>
@@ -791,6 +824,7 @@
               dayOfWeek: d.getDay(),
               time: s.time || '20:00 - 22:00',
               maxCapacity: Number(s.maxCapacity) || DEFAULT_MAX_CONFIRMED,
+              feeType: String(s.feeType || 'FIXED').toUpperCase() === 'SPLIT' ? 'SPLIT' : 'FIXED',
               fee: s.fee !== undefined && s.fee !== '' ? Number(s.fee) : 60,
               note: s.note || '',
               hostName: s.hostName || '總召',
@@ -1043,7 +1077,7 @@
               <span class="text-slate-300">|</span>
               <span>👤 ${escapeHtml(s.hostName)}</span>
               <span class="text-slate-300">|</span>
-              <span>💵 $${Number(s.fee || 0)}/人</span>
+              <span>💵 ${s.feeType === 'SPLIT' ? '按人數分攤' : `$${Number(s.fee || 0)}/人`}</span>
             </p>
             ${isRestricted ? `<p class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">🔒 限「${escapeHtml(s.allowedGroup)}」報名</p>` : ''}
             ${s.note ? `<p class="text-teal-700 font-medium truncate">📍 ${escapeHtml(s.note)}</p>` : ''}
@@ -1118,7 +1152,9 @@
       const weekday = getWeekdayLabel(session.dayOfWeek);
       const isRestricted = session.regType === 'RESTRICTED' && session.allowedGroup;
 
-      document.getElementById('badgeFeeTitle').textContent = `費用：1人 $${fee}元`;
+      document.getElementById('badgeFeeTitle').textContent = session.feeType === 'SPLIT' ? '費用：按球友人數分攤' : `費用：1人 $${fee}元`;
+      document.getElementById('badgeFeeNote').textContent = session.feeType === 'SPLIT' ? '球 + 場地費平均分攤' : '含場地與用球';
+      document.getElementById('editSessionNoteBtn').classList.toggle('hidden', !canManageSession(session));
       document.getElementById('badgeCourtTitle').textContent = `場地與人數上限：上限 ${cap} 人`;
       document.getElementById('badgeCourtNote').textContent = session.note || `本場團主：${session.hostName}`;
       document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${weekday} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
@@ -1171,20 +1207,21 @@
       container.innerHTML = '';
       list.forEach((p, idx) => {
         const card = document.createElement('div');
-        card.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 shadow-xs';
-        const metaParts = [formatSkillLabel(p.skill)];
-        if (p.note) metaParts.push(`備註：${p.note}`);
-        const fixedBadge = p.isFixed ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">固定</span>' : '';
+        card.className = 'flex flex-col justify-between gap-1.5 p-2.5 rounded-xl bg-white border border-slate-200 shadow-xs';
+        const metaParts = [];
+        if (p.skill) metaParts.push(formatSkillLabel(p.skill));
+        if (p.note) metaParts.push(p.note);
+        const fixedBadge = p.isFixed ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">固定</span>' : '';
 
         card.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-6 h-6 rounded-full ${isWaitlist ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'} text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(p.name)}${fixedBadge}</p>
-              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(metaParts.join(' · '))}</p>
+          <div class="flex items-start gap-1.5 min-w-0">
+            <span class="w-5 h-5 rounded-full ${isWaitlist ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'} text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(p.name)}${fixedBadge}</p>
+              ${metaParts.length ? `<p class="text-[10px] text-slate-500 truncate" title="${escapeHtml(metaParts.join(' · '))}">${escapeHtml(metaParts.join(' · '))}</p>` : ''}
             </div>
           </div>
-          <button type="button" class="cancel-reg-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 transition">取消報名</button>
+          <button type="button" class="cancel-reg-btn w-full py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">取消</button>
         `;
 
         card.querySelector('.cancel-reg-btn').addEventListener('click', () => {
@@ -1457,13 +1494,73 @@
     document.getElementById('newSessionRegType').addEventListener('change', (e) => {
       document.getElementById('allowedGroupWrapper').classList.toggle('hidden', e.target.value !== 'RESTRICTED');
     });
+    document.getElementById('newSessionFeeType').addEventListener('change', (e) => {
+      const feeInput = document.getElementById('newSessionFee');
+      const isSplit = e.target.value === 'SPLIT';
+      feeInput.classList.toggle('hidden', isSplit);
+      feeInput.required = !isSplit;
+    });
+
+    // Edit Session Note Modal
+    document.getElementById('editSessionNoteBtn').addEventListener('click', () => {
+      const session = sessions.find(s => s.id === selectedSessionId);
+      if (!session || !canManageSession(session)) return;
+      document.getElementById('editNoteInput').value = session.note || '';
+      const m = document.getElementById('editNoteModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    const closeEditNote = () => {
+      const m = document.getElementById('editNoteModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    document.getElementById('closeEditNoteModal').addEventListener('click', closeEditNote);
+    document.getElementById('cancelEditNoteBtn').addEventListener('click', closeEditNote);
+    document.getElementById('editNoteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const session = sessions.find(s => s.id === selectedSessionId);
+      if (!session || !currentAdmin) return;
+      const note = document.getElementById('editNoteInput').value.trim();
+      const btn = document.getElementById('saveEditNoteBtn');
+      btn.disabled = true;
+      btn.textContent = '儲存中...';
+      try {
+        const res = await apiPost({
+          action: 'updateSessionNote',
+          account: currentAdmin.account,
+          adminName: currentAdmin.name,
+          password: currentAdmin.password,
+          sessionId: session.id,
+          note
+        });
+        if (res && res.ok) {
+          session.note = res.note;
+          closeEditNote();
+          renderSessions();
+          renderWorkspace();
+          showToast('✅ 已更新場次備註');
+        } else {
+          showToast((res && res.error) ? res.error : '更新備註失敗');
+        }
+      } catch (err) {
+        showToast('連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '儲存備註';
+      }
+    });
+
     document.getElementById('addSessionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentAdmin) return;
       const dateISO = document.getElementById('newSessionDate').value;
-      const time = document.getElementById('newSessionTime').value.trim();
+      const startTime = document.getElementById('newSessionStartTime').value || '20:00';
+      const endTime = document.getElementById('newSessionEndTime').value || '22:00';
+      const time = `${startTime} - ${endTime}`;
       const maxCapacity = Number(document.getElementById('newSessionCap').value) || 32;
-      const fee = Number(document.getElementById('newSessionFee').value) || 0;
+      const feeType = document.getElementById('newSessionFeeType').value;
+      const fee = feeType === 'SPLIT' ? 0 : (Number(document.getElementById('newSessionFee').value) || 0);
       const status = document.getElementById('newSessionStatus').value;
       const preset = document.getElementById('newSessionLocationPreset').value;
       const customLoc = document.getElementById('newSessionLocationCustom').value.trim();
@@ -1494,6 +1591,7 @@
           time,
           maxCapacity,
           fee,
+          feeType,
           note,
           regType,
           allowedGroup,
@@ -1563,7 +1661,7 @@
       const session = sessions.find(s => s.id === selectedSessionId);
       if (!session) return;
       const name = document.getElementById('inputName').value.trim();
-      const skill = (document.querySelector('input[name="skill"]:checked') || {}).value;
+      const skill = (document.querySelector('input[name="skill"]:checked') || {}).value || '';
       const note = document.getElementById('inputNote').value.trim();
       const cancelCode = document.getElementById('inputCancelCode').value.trim();
       const btn = document.getElementById('submitBtn');
@@ -1583,8 +1681,20 @@
         });
         if (res && res.ok) {
           e.target.reset();
-          await syncFromCloud(false);
-          const list = rosterData[session.id] || [];
+          if (!rosterData[session.id]) rosterData[session.id] = [];
+          rosterData[session.id].push(res.entry || {
+            id: res.id,
+            name,
+            visited: '',
+            skill,
+            paddle: '',
+            note,
+            isFixed: false,
+            createdAt: Date.now()
+          });
+          renderSessions();
+          renderWorkspace();
+          const list = rosterData[session.id];
           const cap = getSessionCap(session);
           const pos = list.findIndex(x => String(x.id) === String(res.id));
           if (pos >= cap) {
