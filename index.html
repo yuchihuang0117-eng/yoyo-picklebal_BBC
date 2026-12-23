@@ -353,6 +353,20 @@
             />
           </div>
 
+          <!-- Invite Code (shown only for sessions with inviteCode) -->
+          <div id="inviteCodeWrapper" class="hidden p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <label for="inputInviteCode" class="block text-sm font-bold text-amber-900 mb-1.5">
+              🔑 本場通關密語 <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputInviteCode"
+              maxlength="20"
+              placeholder="請向本場團長取得小群組通關密語"
+              class="w-full px-4 py-3 rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm transition"
+            />
+          </div>
+
           <!-- Self-Cancel Code -->
           <div>
             <label for="inputCancelCode" class="block text-sm font-bold text-slate-700 mb-1.5">
@@ -542,6 +556,16 @@
             <select id="newSessionAllowedGroup" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
               <option value="">請先建立固定名單群組</option>
             </select>
+          </div>
+          <div>
+            <label for="newSessionInviteCode" class="block text-xs font-bold text-amber-900 mb-1">🔑 小群組通關密語（選填）</label>
+            <input
+              type="text"
+              id="newSessionInviteCode"
+              maxlength="20"
+              placeholder="設定後，球友需輸入此密語才能報名"
+              class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
           </div>
         </div>
 
@@ -964,6 +988,7 @@
               communities: parseCommunities(s.community, s.lineName),
               regType: String(s.regType || 'OPEN').toUpperCase() === 'RESTRICTED' ? 'RESTRICTED' : 'OPEN',
               allowedGroup: String(s.allowedGroup || '').trim(),
+              hasInviteCode: Boolean(s.hasInviteCode),
               isPast: s.status === 'closed',
               isCustom: true
             };
@@ -1324,6 +1349,7 @@
               <span>💵 ${s.feeType === 'SPLIT' ? '按人數分攤' : `$${Number(s.fee || 0)}/人`}</span>
             </p>
             ${isRestricted ? `<p class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">🔒 限「${escapeHtml(s.allowedGroup)}」報名</p>` : ''}
+            ${s.hasInviteCode ? `<p class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-bold">🔑 需通關密語</p>` : ''}
             ${s.note ? `<p class="text-teal-700 font-medium truncate">📍 ${escapeHtml(s.note)}</p>` : ''}
           </div>
           <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center gap-3 text-xs font-bold">
@@ -1417,7 +1443,18 @@
         ? '已結束'
         : isRestricted
           ? `🔒 限「${session.allowedGroup}」報名`
-          : '開放報名中';
+          : session.hasInviteCode
+            ? '🔑 需通關密語'
+            : '開放報名中';
+
+      const inviteWrap = document.getElementById('inviteCodeWrapper');
+      const inviteInput = document.getElementById('inputInviteCode');
+      if (inviteWrap && inviteInput) {
+        const needInvite = Boolean(session.hasInviteCode);
+        inviteWrap.classList.toggle('hidden', !needInvite);
+        inviteInput.required = needInvite;
+        if (!needInvite) inviteInput.value = '';
+      }
 
       const list = rosterData[session.id] || [];
       const confirmed = list.slice(0, cap);
@@ -1903,6 +1940,7 @@
       const note = [location, noteRaw].filter(Boolean).join(' · ');
       const regType = document.getElementById('newSessionRegType').value;
       const allowedGroup = regType === 'RESTRICTED' ? document.getElementById('newSessionAllowedGroup').value.trim() : '';
+      const inviteCode = document.getElementById('newSessionInviteCode').value.trim();
       const lineName = document.getElementById('newSessionLineName').value.trim();
       const lineUrl = document.getElementById('newSessionLineUrl').value.trim();
 
@@ -1930,6 +1968,7 @@
           note,
           regType,
           allowedGroup,
+          inviteCode,
           lineName,
           lineUrl,
           hostName: currentAdmin.name,
@@ -1998,6 +2037,12 @@
       const name = document.getElementById('inputName').value.trim();
       const skill = (document.querySelector('input[name="skill"]:checked') || {}).value || '';
       const note = document.getElementById('inputNote').value.trim();
+      const inviteCode = document.getElementById('inputInviteCode').value.trim();
+      if (session.hasInviteCode && !inviteCode) {
+        showToast('請輸入本場小群組通關密語');
+        document.getElementById('inputInviteCode').focus();
+        return;
+      }
       const cancelCode = document.getElementById('inputCancelCode').value.trim();
       if (!cancelCode || cancelCode.length < 4) {
         showToast('請輸入至少 4 碼的取消密碼（供日後自行取消報名使用）');
@@ -2017,7 +2062,8 @@
           paddle: '',
           note,
           isFixed: false,
-          cancelCode
+          cancelCode,
+          inviteCode
         });
         if (res && res.ok) {
           e.target.reset();
