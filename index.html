@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我喜歡打球~ YOYO 匹克同樂會</title>
+  <title>我喜歡打球~ 匹克同樂會</title>
   <!-- LINE / Facebook 連結分享預覽標籤 (Open Graph) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="我喜歡打球~ YOYO 匹克同樂會" />
+  <meta property="og:title" content="我喜歡打球~ 匹克同樂會" />
   <meta property="og:description" content="歡迎一起來打匹克球！查看近期場次、人數統計與線上報名。" />
   <meta name="description" content="歡迎一起來打匹克球！查看近期場次、人數統計與線上報名。" />
   <!-- Tailwind CSS -->
@@ -133,7 +133,7 @@
         Blessing Church YO-YO Monday Good Shot!
       </p>
       <h1 id="mainTitle" class="text-2xl sm:text-3xl font-black text-teal-900 tracking-tight leading-snug">
-        我喜歡打球~ YOYO 匹克同樂會
+        我喜歡打球~ 匹克同樂會
       </h1>
       <p id="subTitle" class="text-base sm:text-lg font-bold text-amber-600 mt-1">
         跨世代匹克同樂會
@@ -187,14 +187,14 @@
       </div>
     </section>
 
-    <!-- 4. LINE Community Card -->
-    <section class="rounded-2xl shadow-sm border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- 4. LINE Community Card (hidden unless the selected session has a LINE invite link) -->
+    <section id="lineCommunityCard" class="hidden rounded-2xl shadow-sm border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
         <h2 id="lineTitle" class="text-base font-bold text-green-900 flex items-center gap-2">
           <span>💬</span> 加入 YO-YO週一好球！LINE 社群
         </h2>
         <p id="lineDesc" class="text-xs sm:text-sm text-green-800 leading-relaxed">
-          您已被邀請加入「YO-YO週一好球！跨世代匹克同樂會」！點選右側按鈕加入社群，即時掌握場次與備取遞補通知。
+          點選右側按鈕加入社群，即時掌握場次與備取遞補通知。
         </p>
       </div>
       <a
@@ -468,7 +468,7 @@
 
     <!-- Footer -->
     <footer class="text-center text-xs text-slate-500 mt-10 px-4 space-y-1">
-      <p id="footerCopy" class="font-semibold text-slate-600">© 2026 我喜歡打球~ YOYO 匹克同樂會</p>
+      <p id="footerCopy" class="font-semibold text-slate-600">© 2026 我喜歡打球~ 匹克同樂會</p>
       <p id="footerHint">本頁面已串接 Google 試算表雲端資料庫，支援多團主即時同步報名。</p>
     </footer>
   </div>
@@ -570,7 +570,7 @@
         </div>
 
         <div class="p-3 rounded-2xl bg-green-50/70 border border-green-200 space-y-2.5">
-          <p class="text-xs font-extrabold text-green-900">💬 本場專屬 LINE 社群（選填）</p>
+          <p class="text-xs font-extrabold text-green-900">💬 本場專屬 LINE 社群（選填，留空則不顯示邀請連結）</p>
           <input type="text" id="newSessionLineName" placeholder="社群名稱（例：YO-YO週一好球）" class="w-full px-3 py-2 rounded-xl border border-green-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-green-500" />
           <input type="url" id="newSessionLineUrl" placeholder="邀請連結（例：https://line.me/ti/g2/...）" class="w-full px-3 py-2 rounded-xl border border-green-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-green-500" />
         </div>
@@ -1405,8 +1405,8 @@
         rulesCard.classList.add('hidden');
         capHint.classList.add('hidden');
         paddleCard.classList.add('sm:col-span-2');
-        document.getElementById('lineTitle').innerHTML = `<span>💬</span> 加入 ${escapeHtml(DEFAULT_LINE_NAME)}`;
-        document.getElementById('lineJoinBtn').href = DEFAULT_LINE_URL;
+        const lineCardEl = document.getElementById('lineCommunityCard');
+        if (lineCardEl) lineCardEl.classList.add('hidden');
         return;
       }
 
@@ -1433,10 +1433,17 @@
       }`;
       capHint.textContent = `本場正取上限 ${cap} 人`;
 
-      const lineName = session.lineName || DEFAULT_LINE_NAME;
-      const lineUrl = session.lineUrl || DEFAULT_LINE_URL;
-      document.getElementById('lineTitle').innerHTML = `<span>💬</span> 加入 ${escapeHtml(lineName)}`;
-      document.getElementById('lineJoinBtn').href = lineUrl;
+      const lineCardEl = document.getElementById('lineCommunityCard');
+      const hasLineUrl = Boolean(session.lineUrl && String(session.lineUrl).trim());
+      if (lineCardEl) {
+        lineCardEl.classList.toggle('hidden', !hasLineUrl);
+        if (hasLineUrl) {
+          const lineName = session.lineName || 'LINE 社群';
+          document.getElementById('lineTitle').innerHTML = `<span>💬</span> 加入 ${escapeHtml(lineName)}`;
+          document.getElementById('lineDesc').textContent = `點選右側按鈕加入「${lineName}」，即時掌握場次與備取遞補通知。`;
+          document.getElementById('lineJoinBtn').href = session.lineUrl.trim();
+        }
+      }
 
       document.getElementById('selectedSessionText').textContent = `${weekday} ${session.mmdd} ${session.time}`;
       document.getElementById('selectedSessionBadge').textContent = session.isPast
