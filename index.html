@@ -1917,6 +1917,7 @@
       }
     });
 
+    // 【效能優化】新增場次後直接於本地更新 sessions 並重新渲染，省去全量 syncFromCloud 等待
     document.getElementById('addSessionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentAdmin) return;
@@ -1975,9 +1976,37 @@
           status
         });
         if (res && res.ok) {
+          const iso = normalizeDateISO(dateISO);
+          const d = iso ? parseISOToLocalDate(iso) : new Date();
+          sessions.push({
+            id: res.id,
+            dateISO: iso,
+            mmdd: formatMMDD(d),
+            dayOfWeek: d.getDay(),
+            time,
+            maxCapacity,
+            feeType: res.feeType || feeType,
+            fee: res.fee !== undefined ? Number(res.fee) : fee,
+            note,
+            hostName: res.hostName || currentAdmin.name,
+            lineName: res.lineName || lineName,
+            lineUrl: res.lineUrl || lineUrl,
+            community: res.community || community,
+            communities: parseCommunities(res.community || community, res.lineName || lineName),
+            regType: res.regType || regType,
+            allowedGroup: res.allowedGroup || allowedGroup,
+            hasInviteCode: Boolean(res.hasInviteCode),
+            isPast: status === 'closed',
+            isCustom: true
+          });
+          sessions.sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+          if (!rosterData[res.id]) rosterData[res.id] = [];
+
           closeAddSessionModal();
           e.target.reset();
-          await syncFromCloud(false);
+          renderCommunityTags();
+          renderSessions();
+          renderWorkspace();
           showToast(`✅ 已新增場次：${dateISO}`);
         } else {
           showToast((res && res.error) ? res.error : '新增場次失敗');
@@ -2017,7 +2046,11 @@
           m.classList.add('hidden');
           m.classList.remove('flex');
           if (selectedSessionId === id) selectedSessionId = null;
-          await syncFromCloud(false);
+          sessions = sessions.filter(s => s.id !== id);
+          delete rosterData[id];
+          renderCommunityTags();
+          renderSessions();
+          renderWorkspace();
           showToast(`🗑️ 已刪除場次：${label}`);
         } else {
           showToast((res && res.error) ? res.error : '刪除失敗');
@@ -2123,7 +2156,11 @@
           const m = document.getElementById('cancelModal');
           m.classList.add('hidden');
           m.classList.remove('flex');
-          await syncFromCloud(false);
+          if (rosterData[sessionId]) {
+            rosterData[sessionId] = rosterData[sessionId].filter(r => String(r.id) !== String(regId));
+          }
+          renderSessions();
+          renderWorkspace();
           showToast(`已取消 ${name} 的報名`);
         } else {
           showToast((res && res.error) ? res.error : '取消失敗');
