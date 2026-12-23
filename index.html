@@ -219,6 +219,13 @@
             本場正取上限 32 人
           </span>
           <button
+            id="openVenuesBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          >
+            <span>📍 常用場地</span>
+          </button>
+          <button
             id="openFixedListBtn"
             type="button"
             class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition"
@@ -658,6 +665,38 @@
     </div>
   </div>
 
+  <!-- Venues Management Modal -->
+  <div id="venuesModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-teal-900 flex items-center gap-2">
+          <span>📍</span> 管理常用場地
+        </h3>
+        <button type="button" id="closeVenuesModal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition" aria-label="Close">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+        團長與總召可新增或點擊修改常用場地（名稱、地址、地圖連結），新增後即可在「新增場次日期」的地點選單中挑選。
+      </p>
+
+      <!-- Add / Edit Venue Form -->
+      <form id="venueForm" class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mb-4 space-y-2.5">
+        <input type="hidden" id="venueEditId" value="" />
+        <p id="venueFormTitle" class="text-xs font-extrabold text-emerald-900">＋ 新增常用場地</p>
+        <input type="text" id="venueNameInput" required placeholder="場地名稱（例：CLIKE、福氣教會）" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+        <input type="text" id="venueAddressInput" required placeholder="場地地址（例：807高雄市三民區通化街111號）" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+        <input type="url" id="venueMapUrlInput" placeholder="Google 地圖連結（選填，例：https://maps.app.goo.gl/...）" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="venueCancelEditBtn" class="hidden flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">取消修改</button>
+          <button type="submit" id="venueSubmitBtn" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            + 新增場地
+          </button>
+        </div>
+      </form>
+
+      <div id="venuesListContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
   <!-- Fixed Roster Management Modal -->
   <div id="fixedListModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
@@ -747,6 +786,7 @@
     let currentAdmin = null;
     let availableHosts = [];
     let fixedRoster = [];
+    let venues = [];
     let rosterData = {};
     let pendingCancel = null;
     let pendingDeleteSession = null;
@@ -811,6 +851,8 @@
         }
         availableHosts = Array.isArray(data.hosts) ? data.hosts : [];
         fixedRoster = Array.isArray(data.fixedRoster) ? data.fixedRoster : [];
+        venues = Array.isArray(data.venues) ? data.venues : [];
+        updateVenueDropdown();
         rosterData = data.rosterData || {};
 
         if (Array.isArray(data.sessions) && data.sessions.length > 0) {
@@ -925,6 +967,103 @@
       modal.classList.remove('flex');
     }
 
+    function updateVenueDropdown() {
+      const sel = document.getElementById('newSessionLocationPreset');
+      if (!sel) return;
+      const currentVal = sel.value;
+      const items = (venues && venues.length > 0)
+        ? venues
+        : [
+            { id: 'v-default-1', name: 'CLIKE', address: '807高雄市三民區通化街111號', mapUrl: '' },
+            { id: 'v-default-2', name: '福氣教會', address: '高鐵路1088號', mapUrl: '' }
+          ];
+      sel.innerHTML = items.map(v => {
+        const label = `${v.name} ${v.address}`.trim();
+        return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
+      }).join('') + '<option value="__custom__">其他（自行輸入）</option>';
+      if (currentVal && Array.from(sel.options).some(o => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function resetVenueForm() {
+      document.getElementById('venueEditId').value = '';
+      document.getElementById('venueNameInput').value = '';
+      document.getElementById('venueAddressInput').value = '';
+      document.getElementById('venueMapUrlInput').value = '';
+      document.getElementById('venueFormTitle').textContent = '＋ 新增常用場地';
+      document.getElementById('venueSubmitBtn').textContent = '+ 新增場地';
+      document.getElementById('venueCancelEditBtn').classList.add('hidden');
+    }
+
+    function renderVenuesList() {
+      const container = document.getElementById('venuesListContainer');
+      if (!container) return;
+      if (!venues || venues.length === 0) {
+        container.innerHTML = '<div class="text-center py-4 text-xs text-slate-400">目前尚無常用場地，請使用上方表單新增。</div>';
+        return;
+      }
+      container.innerHTML = venues.map(v => `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/80 hover:border-emerald-300 transition flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1 cursor-pointer edit-venue-trigger" data-venue-id="${escapeHtml(v.id)}">
+            <p class="text-xs font-extrabold text-teal-900 truncate">📍 ${escapeHtml(v.name)}</p>
+            <p class="text-[11px] text-slate-600 mt-0.5 break-all">${escapeHtml(v.address)}</p>
+            ${v.mapUrl ? `<a href="${escapeHtml(v.mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[10px] font-bold text-emerald-700 underline" onclick="event.stopPropagation()">開啟地圖連結 ↗</a>` : ''}
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" data-venue-id="${escapeHtml(v.id)}" class="edit-venue-btn px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-[10px] font-bold transition">✏️ 修改</button>
+            <button type="button" data-venue-id="${escapeHtml(v.id)}" class="delete-venue-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold transition">刪除</button>
+          </div>
+        </div>
+      `).join('');
+
+      const startEdit = (venueId) => {
+        const v = venues.find(x => String(x.id) === String(venueId));
+        if (!v) return;
+        document.getElementById('venueEditId').value = v.id;
+        document.getElementById('venueNameInput').value = v.name || '';
+        document.getElementById('venueAddressInput').value = v.address || '';
+        document.getElementById('venueMapUrlInput').value = v.mapUrl || '';
+        document.getElementById('venueFormTitle').textContent = `✏️ 修改場地：${v.name}`;
+        document.getElementById('venueSubmitBtn').textContent = '儲存修改';
+        document.getElementById('venueCancelEditBtn').classList.remove('hidden');
+      };
+
+      container.querySelectorAll('.edit-venue-trigger, .edit-venue-btn').forEach(el => {
+        el.addEventListener('click', () => startEdit(el.getAttribute('data-venue-id')));
+      });
+
+      container.querySelectorAll('.delete-venue-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const venueId = btn.getAttribute('data-venue-id');
+          if (!venueId || !currentAdmin) return;
+          btn.disabled = true;
+          try {
+            const res = await apiPost({
+              action: 'deleteVenue',
+              account: currentAdmin.account,
+              adminName: currentAdmin.name,
+              password: currentAdmin.password,
+              venueId
+            });
+            if (!res || !res.ok) {
+              showToast((res && res.error) ? res.error : '刪除場地失敗');
+              return;
+            }
+            venues = venues.filter(x => String(x.id) !== String(venueId));
+            if (document.getElementById('venueEditId').value === venueId) resetVenueForm();
+            renderVenuesList();
+            updateVenueDropdown();
+            showToast('🗑️ 已刪除常用場地');
+          } catch (err) {
+            showToast('連線失敗，請稍後再試');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
     function updateFixedGroupDropdown() {
       const sel = document.getElementById('applyFixedGroupSelect');
       const allowedSel = document.getElementById('newSessionAllowedGroup');
@@ -996,6 +1135,7 @@
       const text = document.getElementById('adminToggleText');
       const addBtn = document.getElementById('openAddSessionBtn');
       const fixedBtn = document.getElementById('openFixedListBtn');
+      const venuesBtn = document.getElementById('openVenuesBtn');
       const adminRosterBar = document.getElementById('adminRosterBar');
 
       if (isAdmin && currentAdmin) {
@@ -1005,6 +1145,7 @@
         btn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
         addBtn.classList.remove('hidden');
         fixedBtn.classList.remove('hidden');
+        if (venuesBtn) venuesBtn.classList.remove('hidden');
         updateFixedGroupDropdown();
       } else {
         icon.textContent = '🔒';
@@ -1013,6 +1154,7 @@
         btn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
         addBtn.classList.add('hidden');
         fixedBtn.classList.add('hidden');
+        if (venuesBtn) venuesBtn.classList.add('hidden');
         if (adminRosterBar) adminRosterBar.classList.add('hidden');
       }
     }
@@ -1324,6 +1466,67 @@
       }
     });
 
+    // Venues Management Modal
+    document.getElementById('openVenuesBtn').addEventListener('click', () => {
+      if (!isAdmin) return;
+      resetVenueForm();
+      renderVenuesList();
+      const m = document.getElementById('venuesModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('closeVenuesModal').addEventListener('click', () => {
+      const m = document.getElementById('venuesModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('venueCancelEditBtn').addEventListener('click', resetVenueForm);
+    document.getElementById('venueForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentAdmin) return;
+      const editId = document.getElementById('venueEditId').value.trim();
+      const name = document.getElementById('venueNameInput').value.trim();
+      const address = document.getElementById('venueAddressInput').value.trim();
+      const mapUrl = document.getElementById('venueMapUrlInput').value.trim();
+      const btn = document.getElementById('venueSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = editId ? '儲存中...' : '新增中...';
+      try {
+        const res = await apiPost({
+          action: editId ? 'updateVenue' : 'addVenue',
+          account: currentAdmin.account,
+          adminName: currentAdmin.name,
+          password: currentAdmin.password,
+          venueId: editId || undefined,
+          name,
+          address,
+          mapUrl
+        });
+        if (res && res.ok && res.venue) {
+          if (editId) {
+            const idx = venues.findIndex(x => String(x.id) === String(editId));
+            if (idx >= 0) venues[idx] = res.venue;
+            showToast(`✅ 已更新場地：${name}`);
+          } else {
+            venues.push(res.venue);
+            showToast(`📍 已新增常用場地：${name}`);
+          }
+          resetVenueForm();
+          renderVenuesList();
+          updateVenueDropdown();
+        } else {
+          showToast((res && res.error) ? res.error : '操作失敗');
+        }
+      } catch (err) {
+        showToast('連線失敗，請稍後再試');
+      } finally {
+        btn.disabled = false;
+        if (!document.getElementById('venueEditId').value) {
+          btn.textContent = '+ 新增場地';
+        }
+      }
+    });
+
     // Fixed Roster Modal
     document.getElementById('openFixedListBtn').addEventListener('click', () => {
       renderFixedModalList();
@@ -1480,6 +1683,7 @@
     // Add Session Modal
     document.getElementById('openAddSessionBtn').addEventListener('click', () => {
       updateFixedGroupDropdown();
+      updateVenueDropdown();
       document.getElementById('newSessionRegType').value = 'OPEN';
       document.getElementById('allowedGroupWrapper').classList.add('hidden');
       const m = document.getElementById('addSessionModal');
