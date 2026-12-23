@@ -499,7 +499,7 @@
           <input type="text" id="newSessionNote" placeholder="例如：4塊場地，含1塊慢速區" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
 
-        <!-- 【新增】報名權限設定 -->
+        <!-- 報名權限設定 -->
         <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
           <label for="newSessionRegType" class="block text-xs font-extrabold text-amber-900">🔒 報名權限設定</label>
           <select id="newSessionRegType" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
@@ -1578,7 +1578,7 @@
       }
     });
 
-    // Apply Fixed Group to Session
+    // Apply Fixed Group to Session (Batch Insert with backend deduplication)
     document.getElementById('applyFixedToSessionBtn').addEventListener('click', async () => {
       const session = sessions.find(s => s.id === selectedSessionId);
       if (!session || !currentAdmin) return;
@@ -1598,19 +1598,29 @@
       btn.disabled = true;
       btn.textContent = '帶入中...';
       try {
-        for (const m of toAdd) {
-          await apiPost({
-            action: 'register',
-            sessionId: session.id,
-            name: m.name,
-            visited: m.visited || 'yes',
-            skill: m.skill || 'slow',
-            paddle: m.paddle || 'own_or_borrow',
-            isFixed: true
-          });
+        const res = await apiPost({
+          action: 'batchRegister',
+          account: currentAdmin.account,
+          adminName: currentAdmin.name,
+          password: currentAdmin.password,
+          sessionId: session.id,
+          members: toAdd
+        });
+        if (res && res.ok) {
+          const addedEntries = Array.isArray(res.entries) ? res.entries : [];
+          if (!rosterData[session.id]) rosterData[session.id] = [];
+          rosterData[session.id].push(...addedEntries);
+          renderSessions();
+          renderWorkspace();
+          if (addedEntries.length > 0) {
+            const skipMsg = res.skippedCount > 0 ? `（略過 ${res.skippedCount} 位已報名球友）` : '';
+            showToast(`✅ 已成功帶入「${targetGroup}」共 ${addedEntries.length} 位球友${skipMsg}`);
+          } else {
+            showToast('此群組成員皆已在報名名單中');
+          }
+        } else {
+          showToast((res && res.error) ? res.error : '帶入失敗，請稍後再試');
         }
-        await syncFromCloud(false);
-        showToast(`✅ 已成功帶入「${targetGroup}」共 ${toAdd.length} 位球友`);
       } catch (err) {
         showToast('帶入過程發生錯誤，請稍後再試');
       } finally {
