@@ -282,6 +282,23 @@
           雲端場次載入中...
         </div>
       </div>
+
+      <!-- Past / Closed Sessions Section -->
+      <div id="pastSessionsWrapper" class="hidden mt-6 pt-5 border-t border-slate-200/80">
+        <div class="flex items-center justify-between gap-2 mb-3 px-1">
+          <h3 class="text-sm font-extrabold text-slate-600 flex items-center gap-1.5">
+            <span>🕒</span> 已結束場次 (<span id="pastSessionsCount">0</span>)
+          </h3>
+          <button
+            type="button"
+            id="togglePastSessionsBtn"
+            class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition"
+          >
+            展開查看
+          </button>
+        </div>
+        <div id="pastSessionGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 opacity-85"></div>
+      </div>
     </section>
 
     <!-- 6. Interactive Registration Form & Live Roster (hidden until a session is selected) -->
@@ -316,27 +333,6 @@
               placeholder="例如：陳小福"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition"
             />
-          </div>
-
-          <!-- Skill Level Reference -->
-          <div>
-            <span class="block text-sm font-bold text-slate-700 mb-2">
-              <span id="labelSkill">程度參考（選填）</span>
-            </span>
-            <div class="grid grid-cols-1 gap-2.5">
-              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-400 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/70">
-                <input type="radio" name="skill" value="never" class="w-4 h-4 text-teal-600 focus:ring-teal-500" />
-                <span class="text-sm font-medium text-slate-800" id="radioSkillNever">1. 沒打過</span>
-              </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-emerald-400 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/70">
-                <input type="radio" name="skill" value="slow" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
-                <span class="text-sm font-medium text-slate-800" id="radioSkillSlow">2. 喜歡打慢速來回的球</span>
-              </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/70">
-                <input type="radio" name="skill" value="fast" class="w-4 h-4 text-amber-500 focus:ring-amber-500" />
-                <span class="text-sm font-medium text-slate-800" id="radioSkillFast">3. 喜歡打快速來回的球</span>
-              </label>
-            </div>
           </div>
 
           <!-- Note -->
@@ -839,6 +835,7 @@
     let selectedSessionId = null;
     let activeTab = 'confirmed';
     let isRosterExpanded = false;
+    let isPastSessionsExpanded = false;
     let isAdmin = false;
     let currentAdmin = null;
     let availableHosts = [];
@@ -989,7 +986,8 @@
               regType: String(s.regType || 'OPEN').toUpperCase() === 'RESTRICTED' ? 'RESTRICTED' : 'OPEN',
               allowedGroup: String(s.allowedGroup || '').trim(),
               hasInviteCode: Boolean(s.hasInviteCode),
-              isPast: s.status === 'closed',
+              status: s.status || 'open',
+              isPast: isSessionExpired({ dateISO: iso, status: s.status }),
               isCustom: true
             };
           });
@@ -1046,6 +1044,37 @@
 
     function getSessionCap(session) {
       return (session && Number(session.maxCapacity)) || DEFAULT_MAX_CONFIRMED;
+    }
+
+    // 取得場次開打時間的 Date 物件（例如 dateISO='2026-12-28', time='20:00 - 22:00'）
+    function getSessionStartDateTime(session) {
+      if (!session || !session.dateISO) return null;
+      const d = parseISOToLocalDate(session.dateISO);
+      const match = String(session.time || '').match(/(\d{1,2}):(\d{2})/);
+      if (match) {
+        d.setHours(Number(match[1]), Number(match[2]), 0, 0);
+      } else {
+        d.setHours(20, 0, 0, 0);
+      }
+      return d;
+    }
+
+    // 判斷場次是否已過期（日期小於今天）或被手動設為已結束
+    function isSessionExpired(session) {
+      if (!session) return false;
+      if (session.status === 'closed' || session.isPast === true) return true;
+      if (!session.dateISO) return false;
+      const now = new Date();
+      const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return String(session.dateISO) < todayISO;
+    }
+
+    // 判斷距離開打是否少於 8 小時（一般球友不可自由取消）
+    function isSelfCancelLocked(session) {
+      const start = getSessionStartDateTime(session);
+      if (!start) return false;
+      const diffMs = start.getTime() - Date.now();
+      return diffMs < 8 * 60 * 60 * 1000;
     }
 
     function formatSkillLabel(val) {
@@ -1297,15 +1326,29 @@
           })
         : byCommunity;
 
+      const pastWrap = document.getElementById('pastSessionsWrapper');
+      const pastGrid = document.getElementById('pastSessionGrid');
+      const pastCountEl = document.getElementById('pastSessionsCount');
+
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="sm:col-span-2 text-center py-8 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">${
           q ? `找不到符合「${escapeHtml(searchQuery)}」的場次` : '此社群目前尚無開放報名的場次，請稍後再來或由團長新增場次。'
         }</div>`;
+        if (pastWrap) pastWrap.classList.add('hidden');
         return;
       }
 
+      const activeSessions = filtered.filter(s => !isSessionExpired(s));
+      const pastSessions = filtered.filter(s => isSessionExpired(s)).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+
       grid.innerHTML = '';
-      filtered.forEach(s => {
+      if (pastGrid) pastGrid.innerHTML = '';
+
+      if (activeSessions.length === 0) {
+        grid.innerHTML = '<div class="sm:col-span-2 text-center py-6 px-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-sm text-slate-500">目前尚無進行中的場次，可於下方展開查看已結束場次。</div>';
+      }
+
+      const buildSessionCard = (s) => {
         const list = rosterData[s.id] || [];
         const cap = getSessionCap(s);
         const confirmedCount = Math.min(list.length, cap);
@@ -1385,8 +1428,21 @@
           wrapper.appendChild(delBtn);
         }
 
-        grid.appendChild(wrapper);
-      });
+        return wrapper;
+      };
+
+      activeSessions.forEach(s => grid.appendChild(buildSessionCard(s)));
+
+      if (pastWrap && pastGrid && pastCountEl) {
+        if (pastSessions.length > 0) {
+          pastWrap.classList.remove('hidden');
+          pastCountEl.textContent = String(pastSessions.length);
+          pastSessions.forEach(s => pastGrid.appendChild(buildSessionCard(s)));
+          pastGrid.classList.toggle('hidden', !isPastSessionsExpanded);
+        } else {
+          pastWrap.classList.add('hidden');
+        }
+      }
     }
 
     function renderWorkspace() {
@@ -1428,7 +1484,7 @@
       document.getElementById('badgeCourtTitle').textContent = `場地與人數上限：上限 ${cap} 人`;
       document.getElementById('badgeCourtNote').textContent = session.note || `本場團主：${session.hostName}`;
       document.getElementById('ruleTime').innerHTML = `<strong class="text-teal-800">活動時間：</strong>${weekday} ${escapeHtml(session.mmdd)} ${escapeHtml(session.time)}`;
-      document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。${
+      document.getElementById('ruleOpen').innerHTML = `<strong class="text-teal-800">報名規則：</strong>本場正取上限 ${cap} 人；若額滿將自動排入備取。<span class="font-bold text-rose-600">開打前 8 小時內不開放自由取消</span>，如有異動請聯繫團長。${
         isRestricted ? ` <span class="font-bold text-amber-700">🔒 本場僅限「${escapeHtml(session.allowedGroup)}」群組名單內的球友報名。</span>` : ''
       }`;
       capHint.textContent = `本場正取上限 ${cap} 人`;
@@ -1514,6 +1570,10 @@
 
         card.querySelector('.cancel-reg-btn').addEventListener('click', () => {
           const isAdminCancel = canManageSession(session);
+          if (!isAdminCancel && isSelfCancelLocked(session)) {
+            showToast('⏰ 開打前 8 小時內不開放自由取消，請聯繫本場團長協助處理');
+            return;
+          }
           pendingCancel = { sessionId: session.id, regId: p.id, name: p.name, isAdminCancel };
           document.getElementById('cancelModalDesc').textContent = `確定要取消「${p.name}」的報名嗎？取消後備取將自動遞補。`;
           const codeWrap = document.getElementById('selfCancelCodeWrapper');
@@ -1557,6 +1617,12 @@
       searchQuery = '';
       document.getElementById('sessionSearchInput').value = '';
       renderSessions();
+    });
+
+    document.getElementById('togglePastSessionsBtn')?.addEventListener('click', () => {
+      isPastSessionsExpanded = !isPastSessionsExpanded;
+      document.getElementById('pastSessionGrid')?.classList.toggle('hidden', !isPastSessionsExpanded);
+      document.getElementById('togglePastSessionsBtn').textContent = isPastSessionsExpanded ? '收合已結束場次' : '展開查看';
     });
 
     document.getElementById('toggleRosterBtn').addEventListener('click', () => {
@@ -2003,7 +2069,8 @@
             regType: res.regType || regType,
             allowedGroup: res.allowedGroup || allowedGroup,
             hasInviteCode: Boolean(res.hasInviteCode),
-            isPast: status === 'closed',
+            status,
+            isPast: isSessionExpired({ dateISO: iso, status }),
             isCustom: true
           });
           sessions.sort((a, b) => a.dateISO.localeCompare(b.dateISO));
@@ -2075,7 +2142,7 @@
       const session = sessions.find(s => s.id === selectedSessionId);
       if (!session) return;
       const name = document.getElementById('inputName').value.trim();
-      const skill = (document.querySelector('input[name="skill"]:checked') || {}).value || '';
+      const skill = '';
       const note = document.getElementById('inputNote').value.trim();
       const inviteCode = document.getElementById('inputInviteCode').value.trim();
       if (session.hasInviteCode && !inviteCode) {
